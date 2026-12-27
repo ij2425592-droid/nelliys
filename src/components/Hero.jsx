@@ -1,54 +1,72 @@
-import styles from './Hero.module.css'
+import { useTilt } from '../hooks/useTilt.js'
 
-const stats = [
-  { num: '13+',  label: 'Years of Service' },
-  { num: '40+',  label: 'Signature Dishes' },
-  { num: '4.9★', label: 'Guest Rating' },
-]
-
+/**
+ * Hero: split layout — copy on the left, a 3D-tilted platter scene with
+ * floating glass chips on the right. Stats moved out of the hero entirely
+ * (they used to overlap the buttons on small laptops — review fix).
+ */
 export default function Hero() {
-  const scrollTo = (id) =>
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
+  const sceneRef = useTilt(5)
 
   return (
-    <section className={styles.hero} id="home">
-      <div className={styles.inner}>
-        <div className={styles.badge}>
-          <span className={styles.dot} />
-          Addis Ababa · Est. 2012
-        </div>
+    <section className="hero" id="home">
+      <div className="hero__glow" aria-hidden="true" />
 
-        <h1 className={styles.h1}>
-          Where <em>Ethiopia</em><br />Comes to the Table
-        </h1>
+      <div className="hero__grid">
+        <div className="hero__copy">
+          <p className="hero__badge">
+            <span className="hero__dot" aria-hidden="true" />
+            Addis Ababa · Est. 2012
+          </p>
 
-        <p className={styles.sub}>
-          Handcrafted injera, slow-simmered stews, and ancient spice blends
-          served in a setting as rich as our heritage.
-        </p>
+          <h1 className="hero__title">
+            Where <em>Ethiopia</em>
+            <br />
+            Comes to the Table
+          </h1>
 
-        <div className={styles.actions}>
-          <button className="btn-primary" onClick={() => scrollTo('#reserve')}>
-            Reserve a Table
-          </button>
-          <button className="btn-ghost" onClick={() => scrollTo('#menu')}>
-            View Our Menu
-          </button>
-        </div>
-      </div>
+          <p className="hero__sub">
+            Handcrafted injera, slow-simmered stews, and ancient spice blends
+            served in a setting as rich as our heritage.
+          </p>
 
-      {/* Glass stats card */}
-      <div className={styles.statsCard}>
-        {stats.map((s, i) => (
-          <div key={i} className={styles.statItem}>
-            <span className={styles.statNum}>{s.num}</span>
-            <span className={styles.statLabel}>{s.label}</span>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href="#reserve">
+              Reserve a Table
+            </a>
+            <a className="btn btn--ghost" href="#menu">
+              View Our Menu
+            </a>
           </div>
-        ))}
-      </div>
 
-      {/* Decorative gradient orb inside hero */}
-      <div className={styles.heroGlow} />
+          <a className="hero__scroll" href="#about">
+            Scroll to the feast <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div className="hero__scene" ref={sceneRef}>
+          <div className="hero__platter">
+            <img
+              src="/images/hero-platter.jpg"
+              alt="A shared Ethiopian injera platter topped with colourful wats, stews and salad"
+              width="900"
+              height="700"
+            />
+          </div>
+          <div className="hero__chip hero__chip--1" aria-hidden="true">
+            <b>72-hour</b>
+            <span>fermented injera</span>
+          </div>
+          <div className="hero__chip hero__chip--2" aria-hidden="true">
+            <b>Ground</b>
+            <span>this morning</span>
+          </div>
+          <div className="hero__chip hero__chip--3" aria-hidden="true">
+            <b>Nightly</b>
+            <span>coffee ceremony</span>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

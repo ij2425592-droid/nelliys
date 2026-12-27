@@ -1,91 +1,70 @@
-import { useReveal } from '../hooks/useReveal'
-import styles from './Menu.module.css'
+import { useState } from 'react'
+import { useReveal } from '../hooks/useReveal.js'
+import { useTilt } from '../hooks/useTilt.js'
+import { CATEGORIES, DISHES } from '../content/menu.js'
 
-const dishes = [
-  {
-    emoji: '🫕',
-    tag: 'Signature · Chef\'s Pick',
-    name: 'Doro Wat',
-    badge: 'Bestseller',
-    desc: 'Slow-braised chicken in rich berbere sauce, butter-poached eggs, served atop fresh injera',
-    price: 'ETB 480',
-    wide: true,
-    gradient: 'linear-gradient(145deg,#4A1D0C,#8B3A15)',
-  },
-  {
-    emoji: '🥩',
-    tag: 'Meat · Traditional',
-    name: 'Kitfo',
-    desc: 'Ethiopian steak tartare seasoned with mitmita & spiced butter',
-    price: 'ETB 420',
-    tall: true,
-    gradient: 'linear-gradient(145deg,#3D1A0A,#6B2A0E)',
-  },
-  {
-    emoji: '🫙',
-    tag: 'Vegan · Daily',
-    name: 'Beyaynetu',
-    desc: 'Fasting platter with six seasonal vegetable wats',
-    price: 'ETB 280',
-    gradient: 'linear-gradient(145deg,#2A1A0A,#5C2A10)',
-  },
-  {
-    emoji: '🌾',
-    tag: 'Side · House-Made',
-    name: 'Injera Firfir',
-    desc: 'Torn injera tossed with berbere-spiced stew & fresh chili',
-    price: 'ETB 180',
-    gradient: 'linear-gradient(145deg,#1A2A0A,#2A4A10)',
-  },
-  {
-    emoji: '☕',
-    tag: 'Beverage · Ceremony',
-    name: 'Ethiopian Coffee',
-    desc: 'Full traditional jebena ceremony, three rounds with frankincense',
-    price: 'ETB 120',
-    gradient: 'linear-gradient(145deg,#2A0A1A,#4A0A2A)',
-  },
-]
+function DishCard({ dish, visible, index }) {
+  const tiltRef = useTilt(6)
+  return (
+    <article
+      className={`dish reveal ${visible ? 'is-visible' : ''}`}
+      style={{ '--d': `${0.07 * index}s` }}
+    >
+      <div className="dish__card" ref={tiltRef}>
+        <div className="dish__media">
+          <img src={dish.img} alt={dish.alt} width="640" height="480" loading="lazy" />
+          <span className="dish__price">{dish.price}</span>
+        </div>
+        <div className="dish__body">
+          <p className="dish__tag">{dish.tag}</p>
+          <h3 className="dish__name">
+            {dish.name}
+            {dish.badge ? <span className="dish__badge">{dish.badge}</span> : null}
+          </h3>
+          <p className="dish__desc">{dish.desc}</p>
+        </div>
+      </div>
+    </article>
+  )
+}
 
+/** Menu grid with category filters. Cards are informational (not fake buttons). */
 export default function Menu() {
   const [ref, visible] = useReveal()
+  const [category, setCategory] = useState('all')
+
+  const dishes =
+    category === 'all' ? DISHES : DISHES.filter((d) => d.category === category)
 
   return (
-    <section className="section" id="menu" ref={ref}>
-      <div className={`reveal ${visible ? 'visible' : ''}`}>
-        <div className="section-label">Signature Plates</div>
-        <h2 className="section-title">A Feast <em>Worth Sharing</em></h2>
+    <section className="section menu" id="menu" ref={ref}>
+      <div className={`menu__head reveal ${visible ? 'is-visible' : ''}`}>
+        <p className="section-label">02 — The Menu</p>
+        <h2 className="section-title">
+          A Feast <em>Worth Sharing</em>
+        </h2>
+
+        <div className="menu__filters" role="group" aria-label="Filter the menu by category">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={`menu__filter ${category === c.id ? 'is-active' : ''}`}
+              aria-pressed={category === c.id}
+              onClick={() => setCategory(c.id)}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {dishes.length} {dishes.length === 1 ? 'dish' : 'dishes'} shown
+        </p>
       </div>
 
-      <div className={styles.bento}>
+      <div className="menu__grid">
         {dishes.map((d, i) => (
-          <div
-            key={d.name}
-            className={`
-              ${styles.card}
-              ${d.wide ? styles.wide : ''}
-              ${d.tall ? styles.tall : ''}
-              reveal ${visible ? 'visible' : ''}
-            `}
-            style={{ transitionDelay: `${0.08 + i * 0.08}s` }}
-          >
-            <div
-              className={styles.imgBox}
-              style={{ background: d.gradient, height: d.wide ? '220px' : '190px' }}
-            >
-              {d.emoji}
-            </div>
-            <div className={styles.overlay} />
-            <div className={styles.priceBadge}>{d.price}</div>
-            <div className={styles.body}>
-              <div className={styles.tag}>{d.tag}</div>
-              <div className={styles.name}>
-                {d.name}
-                {d.badge && <span className={styles.badge}>{d.badge}</span>}
-              </div>
-              <div className={styles.desc}>{d.desc}</div>
-            </div>
-          </div>
+          <DishCard key={d.id} dish={d} visible={visible} index={i} />
         ))}
       </div>
     </section>

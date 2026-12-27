@@ -1,29 +1,56 @@
-import styles from './Footer.module.css'
+import { FOOTER_LINKS, SOCIALS, CONTACT } from '../content/site.js'
 
-const links = ['Our Story', 'Menu', 'Experience', 'Reserve', 'Catering', 'Contact']
-
+/**
+ * Footer — every link points at a section id that exists (review fix),
+ * social buttons only render when real URLs are configured, and the
+ * phone number is a tappable tel: link.
+ */
 export default function Footer() {
   const year = new Date().getFullYear()
+
   return (
-    <footer className={styles.footer}>
-      <div className={styles.top}>
-        <div>
-          <div className={styles.logo}>Nelliy<span>'s</span></div>
-          <p className={styles.tagline}>Bole Road · Kirkos · Addis Ababa, Ethiopia</p>
+    <footer className="footer">
+      <div className="footer__top">
+        <div className="footer__brand">
+          <a className="footer__logo" href="#home">
+            Nelliy<span>&apos;s</span>
+          </a>
+          <p className="footer__tag">{CONTACT.addressLines.join(' · ')}</p>
+          <p className="footer__hours">
+            Lunch {CONTACT.hours.lunch} · Dinner {CONTACT.hours.dinner}
+          </p>
         </div>
-        <ul className={styles.links}>
-          {links.map(l => <li key={l}><a href={`#${l.toLowerCase().replace(/\s/g,'')}`}>{l}</a></li>)}
-        </ul>
-        <div className={styles.socials}>
-          {[['📸','Instagram'],['📘','Facebook'],['🎵','TikTok']].map(([icon, label]) => (
-            <button key={label} className={styles.socialBtn} aria-label={label}>
-              {icon}
-            </button>
-          ))}
+
+        <nav aria-label="Footer">
+          <ul className="footer__links">
+            {FOOTER_LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="footer__contact">
+          <a className="footer__phone" href={CONTACT.phoneHref}>
+            {CONTACT.phoneDisplay}
+          </a>
+          {SOCIALS.length > 0 && (
+            <ul className="footer__socials">
+              {SOCIALS.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
-      <div className={styles.bottom}>
-        <span>© {year} Nelliys Ethiopian Restaurant · All rights reserved</span>
+
+      <div className="footer__bottom">
+        <span>© {year} Nelliy&apos;s Ethiopian Restaurant · All rights reserved</span>
         <span>Made with ♥ in Addis Ababa</span>
       </div>
     </footer>

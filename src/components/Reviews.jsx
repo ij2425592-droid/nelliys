@@ -1,60 +1,45 @@
-import { useReveal } from '../hooks/useReveal'
-import styles from './Reviews.module.css'
+import { useReveal } from '../hooks/useReveal.js'
+import { REVIEWS } from '../content/reviews.js'
 
-const reviews = [
-  {
-    stars: 5,
-    text: '"The Doro Wat is unlike anything I have tasted outside of a grandmother\'s kitchen in Gondar. This place is a portal."',
-    initials: 'AM',
-    name: 'Amara Mekonnen',
-    from: 'Google Review · Addis Ababa',
-  },
-  {
-    stars: 5,
-    text: '"We came for dinner and stayed for the coffee ceremony. Three hours and three rounds later, we left with full hearts."',
-    initials: 'JS',
-    name: 'James Sørensen',
-    from: 'TripAdvisor · Copenhagen',
-  },
-  {
-    stars: 5,
-    text: '"The Beyaynetu fasting platter converted my entire table to Ethiopian food lovers in one sitting. Extraordinary."',
-    initials: 'FT',
-    name: 'Feven Tadesse',
-    from: 'Instagram · Nairobi',
-  },
-]
-
+/** Guest-book quotes (sample content — see src/content/reviews.js). */
 export default function Reviews() {
   const [ref, visible] = useReveal()
 
   return (
-    <section className="section" id="reviews" ref={ref}>
-      <div
-        className={`reveal ${visible ? 'visible' : ''}`}
-        style={{ textAlign: 'center', maxWidth: 500, margin: '0 auto' }}
-      >
-        <div className="section-label center">Guest Stories</div>
-        <h2 className="section-title center">Words That <em>Move Us</em></h2>
+    <section className="section reviews" id="reviews" ref={ref}>
+      <div className={`reviews__head reveal ${visible ? 'is-visible' : ''}`}>
+        <p className="section-label">04 — Guest Book</p>
+        <h2 className="section-title">
+          Words That <em>Move Us</em>
+        </h2>
       </div>
 
-      <div className={styles.grid}>
-        {reviews.map((r, i) => (
-          <div
+      <div className="reviews__grid">
+        {REVIEWS.map((r, i) => (
+          <figure
             key={r.name}
-            className={`${styles.card} glass-card reveal ${visible ? 'visible' : ''}`}
-            style={{ transitionDelay: `${0.1 + i * 0.12}s` }}
+            className={`reviews__card reveal ${visible ? 'is-visible' : ''}`}
+            style={{ '--d': `${0.1 + i * 0.12}s` }}
           >
-            <div className={styles.stars}>{'★'.repeat(r.stars)}</div>
-            <p className={styles.text}>{r.text}</p>
-            <div className={styles.reviewer}>
-              <div className={styles.avatar}>{r.initials}</div>
-              <div>
-                <div className={styles.name}>{r.name}</div>
-                <div className={styles.from}>{r.from}</div>
-              </div>
-            </div>
-          </div>
+            <span className="reviews__mark" aria-hidden="true">
+              “
+            </span>
+            <p className="reviews__stars" aria-label={`${r.stars} out of 5 stars`}>
+              {'★'.repeat(r.stars)}
+            </p>
+            <blockquote>
+              <p>{r.text}</p>
+            </blockquote>
+            <figcaption className="reviews__who">
+              <span className="reviews__avatar" aria-hidden="true">
+                {r.initials}
+              </span>
+              <span>
+                <b>{r.name}</b>
+                <small>{r.from}</small>
+              </span>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>

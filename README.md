@@ -1,95 +1,146 @@
-# 🍲 Nelliys Restaurant — Landing Website
+# Nelliy's — Ethiopian Restaurant Website
 
-A production-ready, fully animated restaurant landing page built with **React + Vite**.
+A single-page site for Nelliy's (Bole Road, Kirkos, Addis Ababa): dark, immersive,
+"3D" presentation with real food photography, and a reservation form that actually
+sends bookings somewhere.
 
-Designed using **UI/UX Pro Max** principles:
-- **Glassmorphism** — frosted glass navbar, cards, badges, reservation panel
-- **Gradient mesh** — animated radial gradient background + floating ambient orbs
-- **Bento grid** — asymmetric menu layout inspired by top restaurant sites
-- **Scroll-reveal animations** — Intersection Observer (transform + opacity, ease-out 700ms)
-- **Micro-interactions** — hover lifts, gold underlines, pulse dot, floating image card
-- **Typography** — Cormorant Garamond (display) + DM Sans (body)
-- **Fully responsive** — mobile-first breakpoints
+Stack: **React 18 + Vite 6**, plain CSS design tokens, Vitest + Testing Library,
+ESLint (jsx-a11y), and a Vercel serverless function for reservations.
 
 ---
 
-## 🚀 Quick Start (VS Code)
+## Quick start
 
-### 1. Install dependencies
 ```bash
 npm install
+npm run dev        # http://localhost:5173 — reservation API included
+npm test           # vitest (form validation, submit flow, link integrity)
+npm run lint       # eslint + jsx-a11y
+npm run build      # production build (0 npm-audit vulnerabilities)
+npm run preview    # serves dist/ with the same API as dev
 ```
 
-### 2. Run dev server
+Requires Node ≥ 18.18.
+
+---
+
+## Receiving reservations (important)
+
+The form POSTs to `/api/reservation`, which:
+
+1. validates the payload **on the server** with the same rules as the browser
+   (`src/lib/validation.js`),
+2. rate-limits per IP, ignores honeypot (bot) submissions,
+3. forwards the booking to **`RESERVATION_WEBHOOK_URL`** if you set one,
+4. otherwise logs it to the Vercel function logs.
+
+To actually receive bookings, set an environment variable on Vercel
+(Project → Settings → Environment Variables):
+
+| Key | Example |
+| --- | --- |
+| `RESERVATION_WEBHOOK_URL` | Formspree / Make / Zapier / n8n / a Telegram-bot bridge URL |
+
+The success message is honest on purpose: guests see **"Request received"** with a
+reference number and are told you will call to confirm — never "Confirmed" before
+a human (or your booking system) has confirmed.
+
+---
+
+## Pre-launch checklist (sample content to replace)
+
+- [ ] **Phone number** — `+251 11 234 5678` is a placeholder. Update
+      `src/content/site.js` → `CONTACT.phoneHref` / `phoneDisplay`
+      (also `index.html` noscript + JSON-LD).
+- [ ] **Guest rating "4.9★"** — `src/content/site.js` → `STATS` (remove or
+      replace with a verified Google rating).
+- [ ] **Reviews** — `src/content/reviews.js` contains *sample* guest-book quotes.
+      Replace with real quotes; never attribute invented quotes to Google/TripAdvisor.
+- [ ] **Dining-room photo** — `public/images/dining-room.jpg` is a generated
+      stand-in. Swap in a real photo of your restaurant when you have one.
+- [ ] **Social links** — `src/content/site.js` → `SOCIALS` is empty on purpose
+      (dead social buttons were a review finding). Add `{ label, href }` entries
+      to show them.
+- [ ] **Webhook** — set `RESERVATION_WEBHOOK_URL` (see above).
+- [ ] **Menu & prices** — `src/content/menu.js` (photos in `public/images/`).
+
+---
+
+## Where to edit what
+
+| Content | File |
+| --- | --- |
+| Nav / footer links, contact, hours, stats | `src/content/site.js` |
+| Dishes, prices, categories, photos | `src/content/menu.js` |
+| Guest-book quotes | `src/content/reviews.js` |
+| Story, features | `src/components/About.jsx` |
+| Evening steps | `src/components/Experience.jsx` |
+| Validation rules (shared client + server) | `src/lib/validation.js` |
+| Reservation endpoint | `api/reservation.js` |
+| Design tokens (colours, fonts, radius) | `src/styles/tokens.css` |
+| Section layouts | `src/styles/sections.css` |
+
+Section ids (used by every `#` link): `home`, `about`, `menu`, `experience`,
+`reviews`, `reserve`.
+
+---
+
+## Deploying (Vercel)
+
+- Import the repo; framework preset **Vite**, build `vite build`, output `dist`.
+- `vercel.json` rewrites unknown paths to `index.html` (SPA fallback);
+  `/api/*` still runs as serverless functions.
+- Optional env var: `RESERVATION_WEBHOOK_URL`.
+
+---
+
+## What the first review of this site flagged — and where it is fixed
+
+1. **Form faked success** (no network request) → real POST + honest copy:
+   `src/components/Reservation.jsx`, `api/reservation.js`.
+2. **Dead domain `nelliys.com`** → email removed from the UI; phone is a `tel:` link.
+3. **Loose validation** (2020 dates, space-only names) → `src/lib/validation.js`,
+   shared with the server; `min` date = today in Africa/Nairobi.
+4. **Footer linked `#ourstory`/`#catering`/`#contact` (no such ids), dead socials**
+   → links generated from `src/content/site.js`, socials hidden until real URLs exist.
+5. **Stats card overlapped the hero button at 900–1080 px** → stats moved to their
+   own band; hero layout has no absolute overlap.
+6. **Mobile menu covered the logo; hidden links focusable; burger had no state**
+   → drawer uses `visibility` + `inert`, `aria-expanded`, Escape/backdrop close,
+   focus returns to the burger.
+7. **Horizontal overflow on phones** → reveals only translate on Y,
+   `overflow-x: hidden` safety net.
+8. **No labels / contrast failures / no `<main>` / outline removed**
+   → every field has a `label[for]`, muted text ≥ 4.5:1, `<main id="main">` +
+   skip link, visible focus rings, `color-scheme: dark` for native pickers.
+9. **Reveal animations snapped (CSS overridden) and ran with reduced motion**
+   → reveals use one dedicated transition on wrappers; `prefers-reduced-motion`
+   disables marquee, ring, tilt, cursor and count-ups.
+10. **No tests / lint / CI** → `npm test` (4 suites), `npm run lint`,
+    `engines` field. CI can be added via GitHub Actions when you want it.
+11. **Vite 5 audit findings (1 critical)** → `vite@6.4.6`; `npm audit` clean.
+12. **404 favicon, robots, no OG/JSON-LD, blank page without JS**
+    → `public/favicon.svg`, `public/robots.txt`, Open Graph tags,
+    `Restaurant` structured data, styled `<noscript>` fallback.
+
+### New design features (inspired by MarceloDesignX1's 3D shots and fuzzpro.framer.website)
+
+- Percentage **preloader** (once per session, skipped for reduced motion)
+- Desktop **glow cursor** that grows over interactive elements
+- **3D parallax hero** with a tilting platter scene and floating glass chips
+- Infinite **marquee** ticker
+- **Scroll-driven 3D ring** of dish photos ("scroll to turn the table")
+- Numbered experience cards, **count-up stats** band, oversized quote guest book
+- Real food photography for every dish (generated for this build — replace with
+  your own photos any time in `public/images/`).
+
+## Tests
+
 ```bash
-npm run dev
-```
-Opens at **http://localhost:5173**
-
-### 3. Build for production
-```bash
-npm run build
+npm test
 ```
 
----
-
-## ☁️ Deploy to Vercel (free)
-
-### Option A — Vercel CLI
-```bash
-npm install -g vercel
-vercel
-```
-Follow the prompts → get a live URL instantly.
-
-### Option B — GitHub + Vercel Dashboard
-1. Push this folder to a GitHub repo
-2. Go to [vercel.com](https://vercel.com) → New Project → Import repo
-3. Framework: **Vite** · Build: `npm run build` · Output: `dist`
-4. Click Deploy → done ✓
-
----
-
-## 📁 Project Structure
-
-```
-nelliys/
-├── index.html                  # HTML entry point
-├── vite.config.js              # Vite config
-├── package.json
-└── src/
-    ├── main.jsx                # React root
-    ├── App.jsx                 # Layout assembler
-    ├── styles/
-    │   └── global.css          # Design tokens, base styles, animations
-    ├── hooks/
-    │   └── useReveal.js        # Intersection Observer scroll-reveal hook
-    └── components/
-        ├── Navbar.jsx / .module.css
-        ├── Hero.jsx   / .module.css
-        ├── About.jsx  / .module.css
-        ├── Menu.jsx   / .module.css
-        ├── Experience.jsx / .module.css
-        ├── Reviews.jsx    / .module.css
-        ├── Reservation.jsx / .module.css
-        └── Footer.jsx / .module.css
-```
-
----
-
-## 🎨 Design Tokens (global.css)
-
-| Token | Value |
-|---|---|
-| `--c-terracotta` | `#C8401A` |
-| `--c-mahogany` | `#8B2E0A` |
-| `--c-saffron` | `#F5C218` |
-| `--c-espresso` | `#1A0C08` (bg) |
-| `--c-cream` | `#FDF4EC` |
-| `--glass` | `rgba(255,255,255,0.07)` |
-| `--ff-display` | Cormorant Garamond |
-| `--ff-body` | DM Sans |
-
----
-
-Built with ❤️ in Addis Ababa
+- `validation.test.js` — server/client rules (past dates, space names, slots…)
+- `reservation.test.jsx` — no fake success, honest reference, network-failure fallback, full reset
+- `links.test.jsx` — every `#` link resolves; no dead hrefs; logo is a real link
+- `menu.test.jsx` — category filtering + `aria-pressed`

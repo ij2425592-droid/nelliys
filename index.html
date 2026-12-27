@@ -2,19 +2,110 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Nelliys — Authentic Ethiopian Restaurant in Addis Ababa. Traditional flavors, modern hospitality." />
-    <title>Nelliys Restaurant · Addis Ababa</title>
+    <title>Nelliy's — Ethiopian Restaurant · Addis Ababa</title>
+    <meta
+      name="description"
+      content="Nelliy's is an Ethiopian restaurant on Bole Road, Kirkos, Addis Ababa. Handcrafted injera, slow-simmered wats and a nightly coffee ceremony. Reserve a table."
+    />
+    <meta name="theme-color" content="#1A0C08" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:title" content="Nelliy's — Ethiopian Restaurant · Addis Ababa" />
+    <meta
+      property="og:description"
+      content="Handcrafted injera, slow-simmered stews and ancient spice blends on Bole Road, Kirkos. Reserve a table."
+    />
+    <meta property="og:image" content="/images/hero-platter.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nelliy's — Ethiopian Restaurant · Addis Ababa" />
+    <meta
+      name="twitter:description"
+      content="Handcrafted injera, slow-simmered stews and ancient spice blends on Bole Road, Kirkos."
+    />
+    <meta name="twitter:image" content="/images/hero-platter.jpg" />
+
+    <!-- Restaurant structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Nelliy's Ethiopian Restaurant",
+        "image": "/images/hero-platter.jpg",
+        "servesCuisine": "Ethiopian",
+        "priceRange": "ETB 120–480",
+        "telephone": "+251 11 234 5678",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Bole Road, Kirkos",
+          "addressLocality": "Addis Ababa",
+          "addressCountry": "ET"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "12:00",
+            "closes": "15:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "18:00",
+            "closes": "22:30"
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Critical first-paint styles + no-JS fallback -->
+    <style>
+      html { background: #1a0c08; }
+      body { margin: 0; background: #1a0c08; color: #fdf4ec; font-family: 'DM Sans', system-ui, sans-serif; }
+      .boot { min-height: 100vh; display: grid; place-items: center; text-align: center; }
+      .boot b { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; letter-spacing: 0.02em; }
+      .boot b i { color: #f5c218; font-style: normal; }
+      .boot span { display: block; margin-top: 0.6rem; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(253, 244, 236, 0.6); }
+      .nojs { display: none; max-width: 34rem; margin: 12vh auto; padding: 2rem; text-align: center; border: 1px solid rgba(245, 194, 24, 0.35); border-radius: 16px; }
+      .nojs a { color: #f5c218; }
+    </style>
+    <noscript>
+      <style>
+        .boot { display: none !important; }
+        .nojs { display: block !important; }
+      </style>
+    </noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" aria-hidden="true">
+        <div>
+          <b>Nelliy<i>'s</i></b>
+          <span>Addis Ababa</span>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div class="nojs">
+        <h1>Nelliy's Ethiopian Restaurant</h1>
+        <p>This site needs JavaScript to show the menu and reservation form.</p>
+        <p>
+          To book a table, call
+          <a href="tel:+251112345678">+251 11 234 5678</a> — lunch 12:00–15:00,
+          dinner 18:00–22:30, Bole Road, Kirkos, Addis Ababa.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
