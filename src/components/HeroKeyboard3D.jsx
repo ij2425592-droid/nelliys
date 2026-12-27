@@ -130,7 +130,7 @@ export default function HeroKeyboard3D() {
     pmrem.dispose()
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
-    camera.position.set(0, 2.2, 5.05)
+    camera.position.set(0, 2.4, 5.3)
     camera.lookAt(0, 0, 0)
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x3a1c0d, 0.35))
@@ -271,7 +271,7 @@ export default function HeroKeyboard3D() {
 
     const raycaster = new THREE.Raycaster()
     const ndc = new THREE.Vector2()
-    const cur = { pitch: 0.48, roll: 0, x: 0, y: 0, s: 1 }
+    const cur = { pitch: 1.05, roll: 0, x: 0, y: 0, s: 1 }
     const clock = new THREE.Clock()
     let raf = 0
 
@@ -300,16 +300,21 @@ export default function HeroKeyboard3D() {
         if (!disposed) setHovered(null)
       }
 
-      cur.x = damp(cur.x, 0.55 * p, 5.5, delta)
+      // Inclined at 60 degrees (1.05 rad) so the dish keycaps face the
+      // visitor. On scroll the keyboard turns gently but does NOT
+      // shrink away — at 100% scroll the dishes stay big and readable.
+      cur.x = damp(cur.x, 0.35 * p, 5.5, delta)
       cur.y = damp(cur.y, -0.55 * p, 5.5, delta)
-      cur.s = damp(cur.s, 1 - 0.12 * p, 5.5, delta)
-      cur.pitch = damp(cur.pitch, 0.48 + 0.22 * p, 5.5, delta)
+      cur.s = damp(cur.s, 1 + 0.02 * p, 5.5, delta)
+      cur.pitch = damp(cur.pitch, 1.05 + 0.1 * p, 5.5, delta)
       cur.roll = damp(cur.roll, -0.06 * p, 5.5, delta)
       mouse.x = damp(mouse.x, mouse.tx, 7, delta)
       mouse.y = damp(mouse.y, mouse.ty, 7, delta)
 
       const w = (Math.PI * 2) / 10
-      swivel.rotation.y = Math.sin(t * w) * 0.42 + p * 0.7
+      // Gentle turn only (±10° idle, +20° over the full scroll) so the
+      // dish keycaps stay facing the visitor and clearly readable.
+      swivel.rotation.y = Math.sin(t * w) * 0.18 + p * 0.35
       stage.position.set(cur.x, cur.y + Math.sin(t * 0.8) * 0.045, 0)
       stage.rotation.set(
         cur.pitch - mouse.y * 0.22 + Math.sin(t * w * 0.6) * 0.045,

@@ -268,8 +268,9 @@
   animation-delay: 1.4s;
 }
 .hero__chip--3 {
-  top: 40%;
-  right: -5%;
+  /* Above the 60°-inclined keyboard so it never covers a dish keycap. */
+  top: -3%;
+  right: 4%;
   animation-delay: 2.6s;
 }
 

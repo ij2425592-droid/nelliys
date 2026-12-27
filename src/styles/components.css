@@ -523,14 +523,13 @@
 }
 .page-sheet.is-menu-open {
   background: var(--c-espresso);
-  /* Inclined ~60°: the sheet leans back in 3D (rotateX) hinged from
-     its top-left corner, like a ramp falling away — the giant links
-     stay fully visible on the left. Height is capped to one viewport
-     while open (scroll is locked at the top anyway), which shrinks
-     the composited layer from page-height to screen-height and
-     eliminates the repaint blink. */
+  /* Gentle tilt (the steep 60° incline belongs to the hero KEYBOARD,
+     not the sheet — reverted per feedback). Height is capped to one
+     viewport while open (scroll is locked at the top anyway), which
+     shrinks the composited layer from page-height to screen-height
+     and eliminates the repaint blink. */
   height: 100dvh;
-  transform: perspective(1500px) translate(34vw, 6vh) rotateX(58deg) rotate(-2.5deg) scale(0.94);
+  transform: translate(40vw, 9vh) rotate(-3.5deg) scale(0.88);
   transform-origin: top left;
   border-radius: 28px;
   overflow: hidden;
@@ -539,7 +538,7 @@
 }
 @media (max-width: 900px) {
   .page-sheet.is-menu-open {
-    transform: perspective(1200px) translateY(58dvh) rotateX(52deg) rotate(-2deg) scale(0.97);
+    transform: translateY(62dvh) rotate(-2deg) scale(0.96);
   }
 }
 @media (prefers-reduced-motion: reduce) {
