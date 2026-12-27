@@ -124,129 +124,353 @@
   color: var(--c-saffron);
 }
 
-.nav__links {
+.nav__left {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.4vw, 2.2rem);
-  margin-left: auto;
-  list-style: none;
+  gap: 1.15rem;
+  flex: none;
 }
-.nav__links a {
-  position: relative;
-  padding: 0.6rem 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--c-muted);
-  transition: color 0.2s ease;
-}
-.nav__links a:hover,
-.nav__links a.is-active {
+
+.nav__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.62rem 1.15rem;
+  background: var(--glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
   color: var(--c-cream);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
 }
-.nav__links a.is-active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.nav__menu-btn:hover {
+  border-color: var(--border-gold);
+  color: var(--c-saffron);
+}
+.nav__menu-icon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 16px;
+}
+.nav__menu-icon span {
+  display: block;
   height: 2px;
+  width: 100%;
+  background: currentColor;
   border-radius: 2px;
-  background: var(--grad-fire);
+  transition: transform 0.3s ease;
+}
+.nav__menu-btn.is-open .nav__menu-icon span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+.nav__menu-btn.is-open .nav__menu-icon span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
 }
 
 .nav__cta {
   flex: none;
-}
-
-.nav__cta-mobile {
-  display: none;
-}
-
-.nav__burger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 46px;
-  height: 46px;
-  padding: 10px;
-  background: var(--glass);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  cursor: pointer;
-  z-index: 80;
-}
-.nav__burger span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: var(--c-cream);
-  border-radius: 2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-.nav__burger.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.nav__burger.is-open span:nth-child(2) {
-  opacity: 0;
-}
-.nav__burger.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.nav__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 65;
-  background: rgba(0, 0, 0, 0.55);
-  border: 0;
-  cursor: pointer;
-  animation: fade 0.25s ease;
+  margin-left: auto;
 }
 
 @media (max-width: 860px) {
-  .nav__links {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100dvh;
-    width: min(84vw, 340px);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-    margin-left: 0;
-    padding: calc(var(--nav-h) + 1.6rem) 2rem 2rem;
-    background: rgba(26, 12, 8, 0.97);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-    border-left: 1px solid var(--border-glass);
-    transform: translateX(105%);
-    visibility: hidden;
-    transition: transform 0.35s ease, visibility 0.35s ease;
-    z-index: 70;
-  }
-  .nav__links--open {
-    transform: translateX(0);
-    visibility: visible;
-  }
-  .nav__links a {
-    font-size: 1.05rem;
-    padding: 0.9rem 0;
-    width: 100%;
-  }
   .nav__cta {
     display: none;
   }
-  .nav__cta-mobile {
-    display: inline-flex;
-    justify-content: center;
-    margin-top: 1.2rem;
+  .nav__left {
+    gap: 0.8rem;
   }
-  .nav__burger {
-    display: flex;
-    margin-left: auto;
+}
+
+/* ── Full-screen menu overlay ──────────────── */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #100704;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.55s;
+  overflow: hidden;
+}
+.menu-overlay.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.menu-overlay__bg {
+  position: absolute;
+  inset: 0;
+}
+.menu-overlay__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+.menu-overlay__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(16, 7, 4, 0.97) 30%,
+    rgba(16, 7, 4, 0.88) 65%,
+    rgba(16, 7, 4, 0.72)
+  );
+}
+.menu-overlay__close {
+  position: absolute;
+  top: 1.15rem;
+  left: var(--page-x);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-cream);
+  color: #1a0b06;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.menu-overlay__close span {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.menu-overlay__close:hover {
+  background: var(--c-saffron);
+}
+.menu-overlay__inner {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-rows: 1fr auto;
+  gap: 1rem 3rem;
+  align-items: center;
+  padding: calc(var(--nav-h) + 1.5rem) var(--page-x) 2rem;
+}
+.menu-overlay__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.3rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.menu-overlay__eyebrow i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff6a1a;
+}
+.menu-overlay__list {
+  list-style: none;
+}
+.menu-overlay.is-open .menu-overlay__list li {
+  animation: menu-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 140ms);
+}
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-overlay__list a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.16em 0;
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-cream);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+.menu-overlay__list a small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--c-saffron);
+}
+.menu-overlay__list a:hover,
+.menu-overlay__list a:focus-visible,
+.menu-overlay__list a.is-active {
+  color: var(--c-saffron);
+  transform: translateX(10px);
+}
+.menu-overlay__arrow {
+  font-size: 0.45em;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.menu-overlay__list a:hover .menu-overlay__arrow,
+.menu-overlay__list a:focus-visible .menu-overlay__arrow,
+.menu-overlay__list a.is-active .menu-overlay__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.menu-overlay__panel {
+  justify-self: end;
+  position: relative;
+  width: min(500px, 100%);
+  aspect-ratio: 4 / 4.4;
+  transform: rotate(-7deg);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ff7a26, #e63e12);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+}
+.menu-overlay__panel-inner {
+  position: absolute;
+  inset: 0;
+  animation: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-overlay__panel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.menu-overlay__panel-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 106, 26, 0.32) 0%,
+    rgba(20, 6, 2, 0.18) 42%,
+    rgba(20, 6, 2, 0.92) 80%
+  );
+}
+.menu-overlay__panel-content {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem;
+}
+.menu-overlay__panel-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--c-saffron);
+  margin-bottom: 0.5rem;
+}
+.menu-overlay__panel-word {
+  font-family: var(--ff-display);
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--c-cream);
+}
+.menu-overlay__panel-blurb {
+  margin-top: 0.8rem;
+  max-width: 34ch;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(253, 243, 229, 0.88);
+}
+
+.menu-overlay__foot {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 3.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-glass);
+}
+.menu-overlay__foot-block p {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 0.45rem;
+}
+.menu-overlay__foot-block a,
+.menu-overlay__foot-block span {
+  font-size: 0.95rem;
+  color: var(--c-cream);
+  text-decoration: none;
+}
+.menu-overlay__foot-block a:hover {
+  color: var(--c-saffron);
+}
+
+@media (max-width: 900px) {
+  .menu-overlay__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: start;
+    overflow-y: auto;
+    padding-top: calc(var(--nav-h) + 2.3rem);
+    gap: 1.3rem;
+  }
+  .menu-overlay__list a {
+    font-size: clamp(1.95rem, 8.6vw, 2.9rem);
+    padding: 0.1em 0;
+  }
+  .menu-overlay__panel {
+    justify-self: center;
+    width: min(420px, 88vw);
+    /* Explicit height (not aspect-ratio): aspect-ratio alone does not
+       contribute height to the grid track sizing here, which collapsed
+       the row and overlapped the footer onto the panel. */
+    height: min(176px, 45vw);
+    transform: rotate(-4deg);
+  }
+  .menu-overlay__panel-word {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+  .menu-overlay__panel-content {
+    padding: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .menu-overlay.is-open {
+    transition: none;
+    clip-path: none;
+  }
+  .menu-overlay.is-open .menu-overlay__list li,
+  .menu-overlay__panel-inner {
+    animation: none;
   }
 }
 
