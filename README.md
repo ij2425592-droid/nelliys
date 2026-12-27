@@ -47,11 +47,35 @@ a human (or your booking system) has confirmed.
 
 ---
 
+## Hospitality features (Plan Your Visit)
+
+Researched against top restaurant-site patterns (open-now status,
+tap-to-call/directions, private-dining enquiries, menu search, FAQ):
+
+- **Live open status** (`src/lib/openStatus.js`) — "Open now · Dinner until
+  22:30" computed in Africa/Addis_Ababa from the lunch/dinner windows.
+  Keep the windows in sync in three places: `src/content/site.js`
+  (`CONTACT.hours`), `src/lib/openStatus.js` (`SERVICE_WINDOWS`), and the
+  JSON-LD in `index.html`.
+- **One-tap actions** — Call (`tel:`), WhatsApp (`wa.me` deep link) and
+  Google Maps directions, all configured in `src/content/site.js` →
+  `CONTACT` (`phoneHref`, `whatsappHref`, `directionsHref`).
+- **Private dining & celebrations form** (`src/components/PrivateDining.jsx`)
+  — posts to **`/api/inquiry`** (same shared validation, honeypot,
+  rate-limit and `RESERVATION_WEBHOOK_URL` forwarding as reservations;
+  records are tagged `type: 'private-event'` with an `EVT-…` reference).
+- **Menu search** — text search composes with the category filters, with a
+  live result count, clear button and empty state. No allergen labels are
+  shown (the kitchen must sign off on those); guests are invited to mention
+  allergies in their booking notes instead.
+- **FAQ accordion** — native `<details>` (keyboard/screen-reader friendly),
+  answers limited to facts already stated on the site.
+
 ## Pre-launch checklist (sample content to replace)
 
 - [ ] **Phone number** — `+251 11 234 5678` is a placeholder. Update
-      `src/content/site.js` → `CONTACT.phoneHref` / `phoneDisplay`
-      (also `index.html` noscript + JSON-LD).
+      `src/content/site.js` → `CONTACT.phoneHref` / `phoneDisplay` /
+      `whatsappHref` (also `index.html` noscript + JSON-LD).
 - [ ] **Guest rating "4.9★"** — `src/content/site.js` → `STATS` (remove or
       replace with a verified Google rating).
 - [ ] **Reviews** — `src/content/reviews.js` contains *sample* guest-book quotes.
@@ -81,7 +105,7 @@ a human (or your booking system) has confirmed.
 | Section layouts | `src/styles/sections.css` |
 
 Section ids (used by every `#` link): `home`, `about`, `menu`, `experience`,
-`reviews`, `reserve`.
+`reviews`, `visit`, `reserve`.
 
 ---
 

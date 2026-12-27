@@ -966,3 +966,236 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Menu search tools (hospitality upgrade) ─── */
+.menu__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem 1.5rem;
+  margin-top: 1.4rem;
+}
+.menu__search {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+.menu__count {
+  color: var(--c-subtle);
+  font-size: 0.9rem;
+  padding-bottom: 0.55rem;
+}
+.menu__clear {
+  padding: 0.25rem 0.35rem;
+  font: inherit;
+  color: var(--c-saffron);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.menu__note {
+  margin-top: 1rem;
+  color: var(--c-subtle);
+  font-size: 0.92rem;
+}
+.menu__note a {
+  color: var(--c-saffron);
+}
+.menu__empty {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-gold);
+  border-radius: var(--r-lg);
+}
+.menu__empty h3 {
+  margin-bottom: 0.6rem;
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-weight: 600;
+}
+.menu__empty p {
+  margin-bottom: 1.4rem;
+  color: var(--c-muted);
+}
+
+/* ── Plan Your Visit + private dining (hospitality upgrade) ── */
+.visit__head {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+.visit__intro {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  color: var(--c-muted);
+}
+.visit__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 1.5rem;
+  align-items: start;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+.visit__column {
+  display: grid;
+  gap: 1.5rem;
+}
+.visit__card,
+.event-card {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--r-lg);
+}
+.event-card {
+  background: linear-gradient(165deg, rgba(148, 85, 41, 0.14), rgba(255, 255, 255, 0.04) 55%);
+  border-color: var(--border-gold);
+}
+.visit__card-title,
+.event-card__title {
+  margin-bottom: 1.1rem;
+  font-family: var(--ff-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+.event-card__intro {
+  margin-bottom: 1.6rem;
+  color: var(--c-muted);
+}
+.visit__status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+  font-weight: 600;
+  color: var(--c-cream);
+}
+.visit__status-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-saffron);
+  box-shadow: 0 0 12px rgba(205, 159, 87, 0.8);
+}
+.visit__status.is-between .visit__status-dot {
+  background: var(--c-terracotta);
+  box-shadow: none;
+}
+.visit__status.is-closed .visit__status-dot {
+  background: var(--c-subtle);
+  box-shadow: none;
+}
+.visit__hours {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+  list-style: none;
+}
+.visit__hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  color: var(--c-muted);
+  background: rgba(35, 46, 51, 0.45);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--r-sm);
+}
+.visit__hours li.is-now {
+  color: var(--c-cream);
+  border-color: var(--border-gold);
+}
+.visit__hours em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--c-saffron);
+}
+.visit__address {
+  margin-bottom: 1.5rem;
+  color: var(--c-muted);
+}
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.visit__facts {
+  display: grid;
+  gap: 0.85rem;
+  list-style: none;
+  color: var(--c-muted);
+}
+.visit__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.visit__check {
+  flex: none;
+  font-weight: 700;
+  color: var(--c-saffron);
+}
+.visit__faq {
+  max-width: var(--content-max);
+  margin: 3.5rem auto 0;
+}
+.visit__faq-title {
+  margin-bottom: 1.8rem;
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+}
+.visit__faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.visit__faq-item {
+  padding: 1.1rem 1.3rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--r-md);
+}
+.visit__faq-item summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--c-cream);
+  cursor: pointer;
+}
+.visit__faq-item summary:focus-visible {
+  outline: 2px solid var(--c-saffron);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.visit__faq-item p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--c-muted);
+}
+
+@media (max-width: 960px) {
+  .visit__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .visit__faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .visit__actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .visit__card,
+  .event-card {
+    padding: 1.5rem;
+  }
+}

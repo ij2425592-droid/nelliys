@@ -28,13 +28,31 @@ function DishCard({ dish, visible, index }) {
   )
 }
 
-/** Menu grid with category filters. Cards are informational (not fake buttons). */
+const categoryLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label ?? id
+
+/** Every search word must appear in the dish's name, tag, description or price. */
+function dishMatches(dish, query) {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  if (terms.length === 0) return true
+  const haystack =
+    `${dish.name} ${dish.tag} ${dish.desc} ${dish.price} ${categoryLabel(dish.category)}`.toLowerCase()
+  return terms.every((t) => haystack.includes(t))
+}
+
+/** Menu grid with category filters + text search. Cards are informational (not fake buttons). */
 export default function Menu() {
   const [ref, visible] = useReveal()
   const [category, setCategory] = useState('all')
+  const [query, setQuery] = useState('')
 
-  const dishes =
-    category === 'all' ? DISHES : DISHES.filter((d) => d.category === category)
+  const dishes = DISHES.filter(
+    (d) => (category === 'all' || d.category === category) && dishMatches(d, query),
+  )
+
+  const resetMenu = () => {
+    setCategory('all')
+    setQuery('')
+  }
 
   return (
     <section className="section menu" id="menu" ref={ref}>
@@ -57,16 +75,55 @@ export default function Menu() {
             </button>
           ))}
         </div>
-        <p className="sr-only" aria-live="polite">
-          {dishes.length} {dishes.length === 1 ? 'dish' : 'dishes'} shown
+
+        <div className="menu__tools">
+          <div className="field menu__search">
+            <label htmlFor="menu-search">Search dishes</label>
+            <input
+              id="menu-search"
+              type="search"
+              autoComplete="off"
+              placeholder="Try “kitfo” or “fasting”…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <p className="menu__count" role="status">
+            {dishes.length} {dishes.length === 1 ? 'dish' : 'dishes'} shown
+            {query ? (
+              <>
+                {' '}
+                for “{query.trim()}”{' '}
+                <button type="button" className="menu__clear" onClick={() => setQuery('')}>
+                  Clear search
+                </button>
+              </>
+            ) : null}
+          </p>
+        </div>
+
+        <p className="menu__note">
+          Allergies or fasting needs?{' '}
+          <a href="#reserve">Mention them in your booking notes</a> and
+          we&apos;ll guide you to the right plates.
         </p>
       </div>
 
-      <div className="menu__grid">
-        {dishes.map((d, i) => (
-          <DishCard key={d.id} dish={d} visible={visible} index={i} />
-        ))}
-      </div>
+      {dishes.length > 0 ? (
+        <div className="menu__grid">
+          {dishes.map((d, i) => (
+            <DishCard key={d.id} dish={d} visible={visible} index={i} />
+          ))}
+        </div>
+      ) : (
+        <div className="menu__empty">
+          <h3>No dishes match “{query.trim()}”</h3>
+          <p>Try another word — or browse the full menu again.</p>
+          <button type="button" className="btn btn--ghost" onClick={resetMenu}>
+            Show the full menu
+          </button>
+        </div>
+      )}
     </section>
   )
 }

@@ -8,6 +8,7 @@ export const NAV_LINKS = [
   { label: 'Menu', href: '#menu' },
   { label: 'Experience', href: '#experience' },
   { label: 'Guest Book', href: '#reviews' },
+  { label: 'Plan a Visit', href: '#visit' },
   { label: 'Reserve', href: '#reserve' },
 ]
 
@@ -24,6 +25,11 @@ export const CONTACT = {
   // TODO (README): replace with the real phone number before launch.
   phoneDisplay: '+251 11 234 5678',
   phoneHref: 'tel:+251112345678',
+  // Same placeholder number as phoneHref above — update both together.
+  whatsappHref:
+    'https://wa.me/251112345678?text=Hello%20Nelliy%27s%2C%20I%27d%20like%20to%20book%20a%20table.',
+  directionsHref:
+    'https://www.google.com/maps/search/?api=1&query=Bole+Road%2C+Kirkos%2C+Addis+Ababa',
   addressLines: ['Bole Road, Kirkos', 'Addis Ababa, Ethiopia'],
   hours: { lunch: '12:00 – 15:00', dinner: '18:00 – 22:30' },
 }

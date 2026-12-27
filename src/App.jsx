@@ -12,6 +12,7 @@ import Showcase from './components/Showcase'
 import Experience from './components/Experience'
 import Stats from './components/Stats'
 import Reviews from './components/Reviews'
+import Visit from './components/Visit'
 import Reservation from './components/Reservation'
 import Footer from './components/Footer'
 
@@ -88,6 +89,7 @@ export default function App() {
           <Experience />
           <Stats />
           <Reviews />
+          <Visit />
           <Reservation />
         </main>
 

@@ -95,3 +95,74 @@ export function validateReservation(input = {}, today = todayIn()) {
 
   return { errors, value }
 }
+
+/* ── Private-event inquiries (Plan-a-Visit form + api/inquiry.js) ── */
+
+export const EVENT_OCCASIONS = [
+  'Birthday',
+  'Family gathering',
+  'Corporate / work celebration',
+  'Holiday celebration',
+  'Other occasion',
+]
+
+export const MAX_EVENT_GUESTS = 40
+
+/**
+ * Validate a private-dining / celebration inquiry. Phone is required
+ * (we arrange events by call); email is optional but must be valid
+ * when given. Shared by the browser form and api/inquiry.js.
+ *
+ * @param {object} input raw form payload
+ * @param {string} today YYYY-MM-DD used as the minimum date
+ * @returns {{ errors: Record<string,string>, value: object }}
+ */
+export function validateInquiry(input = {}, today = todayIn()) {
+  const errors = {}
+  const str = (v) => (typeof v === 'string' ? v.trim() : '')
+
+  const value = {
+    name: str(input.name),
+    phone: str(input.phone),
+    email: str(input.email),
+    date: str(input.date),
+    guests: Number(input.guests),
+    occasion: str(input.occasion),
+    notes: str(input.notes),
+  }
+
+  const nameErr = nameError('name', value.name)
+  if (nameErr) errors.name = nameErr
+
+  if (!value.phone) {
+    errors.phone = 'We arrange events by phone — please add a number.'
+  } else if (!PHONE_RE.test(value.phone) || (value.phone.match(/\d/g) || []).length < 7) {
+    errors.phone = 'Enter a valid phone number (at least 7 digits).'
+  }
+
+  if (value.email && (value.email.length > 254 || !EMAIL_RE.test(value.email))) {
+    errors.email = 'That email looks incomplete — or leave it blank.'
+  }
+
+  if (!value.date) {
+    errors.date = 'Pick a preferred date.'
+  } else if (!DATE_RE.test(value.date)) {
+    errors.date = 'Use a valid date.'
+  } else if (value.date < today) {
+    errors.date = 'That date has passed — pick today or a future date.'
+  }
+
+  if (!Number.isInteger(value.guests) || value.guests < 1 || value.guests > MAX_EVENT_GUESTS) {
+    errors.guests = `Tell us 1–${MAX_EVENT_GUESTS} guests.`
+  }
+
+  if (!EVENT_OCCASIONS.includes(value.occasion)) {
+    errors.occasion = 'Choose the occasion.'
+  }
+
+  if (value.notes.length > 500) {
+    errors.notes = 'Please keep the note under 500 characters.'
+  }
+
+  return { errors, value }
+}

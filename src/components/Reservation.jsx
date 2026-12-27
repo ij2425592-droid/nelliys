@@ -114,7 +114,7 @@ export default function Reservation() {
     <section className="section reserve" id="reserve" ref={ref}>
       <div className={`reserve__panel reveal ${visible ? 'is-visible' : ''}`}>
         <div className="reserve__info">
-          <p className="section-label">05 — Join Us</p>
+          <p className="section-label">06 — Join Us</p>
           <h2 className="section-title">
             Reserve Your <em>Table</em>
           </h2>

@@ -20,7 +20,7 @@
 
   /* Text tints — all ≥ 4.5:1 on slate ground */
   --c-muted: rgba(236, 217, 192, 0.78);
-  --c-subtle: rgba(236, 217, 192, 0.62);
+  --c-subtle: rgba(236, 217, 192, 0.72);
 
   /* Glass */
   --glass: rgba(255, 255, 255, 0.06);
@@ -31,7 +31,7 @@
   /* Gradients.
      --grad-btn is only used behind white text: both stops ≥ 4.5:1.
      --grad-fire is for large display text and decoration. */
-  --grad-btn: linear-gradient(135deg, #c8401a, #a9320d);
+  --grad-btn: linear-gradient(135deg, #a55f2b, #7e451f);
   --grad-fire: linear-gradient(110deg, #eec987 0%, #d69c4a 45%, #b06a2c 100%);
 
   /* Typography */
