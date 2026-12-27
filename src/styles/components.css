@@ -77,7 +77,7 @@
   height: 38px;
   margin: -19px 0 0 -19px;
   border-radius: 50%;
-  border: 1.5px solid rgba(245, 194, 24, 0.6);
+  border: 1.5px solid rgba(205, 159, 87, 0.6);
   opacity: 0;
   transition: opacity 0.3s ease, width 0.25s ease, height 0.25s ease,
     margin 0.25s ease, border-color 0.25s ease, background 0.25s ease;
@@ -86,8 +86,8 @@
   width: 56px;
   height: 56px;
   margin: -28px 0 0 -28px;
-  border-color: rgba(245, 194, 24, 0.95);
-  background: rgba(245, 194, 24, 0.1);
+  border-color: rgba(205, 159, 87, 0.95);
+  background: rgba(205, 159, 87, 0.1);
 }
 
 /* ── Navbar ────────────────────────────────── */
@@ -106,7 +106,7 @@
   transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
 }
 .nav--scrolled {
-  background: rgba(18, 13, 10, 0.85);
+  background: rgba(35, 46, 51, 0.85);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--border-glass);
@@ -238,9 +238,9 @@
   inset: 0;
   background: linear-gradient(
     100deg,
-    rgba(18, 13, 10, 0.96) 30%,
-    rgba(18, 13, 10, 0.82) 60%,
-    rgba(18, 13, 10, 0.55) 100%
+    rgba(35, 46, 51, 0.96) 30%,
+    rgba(35, 46, 51, 0.82) 60%,
+    rgba(35, 46, 51, 0.55) 100%
   );
 }
 .menu-overlay__close {
@@ -300,7 +300,7 @@
   height: 8px;
   flex: none;
   border-radius: 50%;
-  background: #ff6a1a;
+  background: #cd9f57;
 }
 .menu-overlay__list {
   list-style: none;
@@ -374,7 +374,7 @@
   transform: rotate(-2deg);
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(160deg, #ff7a26, #e63e12);
+  background: linear-gradient(160deg, #b06a2c, #7e451f);
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
 }
 .menu-overlay__panel-inner {
@@ -421,7 +421,7 @@
   max-width: 34ch;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: rgba(253, 243, 229, 0.92);
+  color: rgba(236, 217, 192, 0.92);
 }
 
 .menu-overlay__foot {

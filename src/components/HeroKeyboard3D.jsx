@@ -31,7 +31,7 @@ const KEYS = [
   },
 ]
 
-const KEY_ACCENTS = ['#e8562a', '#f5c218', '#e8562a', '#7fae4c', '#f08c1d', '#e63e12', '#f5c218', '#f08c1d']
+const KEY_ACCENTS = ['#b4662a', '#cd9f57', '#945529', '#8fa3b0', '#d69c4a', '#7e451f', '#cd9f57', '#b4662a']
 
 const COLS = 4
 const ROWS = 2
@@ -64,7 +64,7 @@ function makeKeyTexture(key) {
   texture.anisotropy = 4
 
   const draw = (img) => {
-    ctx.fillStyle = '#241109'
+    ctx.fillStyle = '#1a242c'
     ctx.fillRect(0, 0, 512, 512)
     if (img) {
       const scale = Math.max(512 / img.width, 512 / img.height)
@@ -78,10 +78,10 @@ function makeKeyTexture(key) {
     ctx.fillStyle = shade
     ctx.fillRect(0, 0, 512, 512)
     ctx.textAlign = 'center'
-    ctx.fillStyle = '#fdf4ec'
+    ctx.fillStyle = '#ecd9c0'
     ctx.font = '700 60px "DM Sans", Arial, sans-serif'
     ctx.fillText(key.name, 256, 424)
-    ctx.fillStyle = '#f5c218'
+    ctx.fillStyle = '#cd9f57'
     ctx.font = '600 38px "DM Sans", Arial, sans-serif'
     ctx.fillText(key.price, 256, 474)
     texture.needsUpdate = true
@@ -133,11 +133,11 @@ export default function HeroKeyboard3D() {
     camera.position.set(0, 2.4, 5.45)
     camera.lookAt(0, 0, 0)
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x3a1c0d, 0.35))
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x232e33, 0.35))
     const keyLight = new THREE.DirectionalLight(0xfff2e0, 2.2)
     keyLight.position.set(-5, 8, 4)
     scene.add(keyLight)
-    const rimLight = new THREE.DirectionalLight(0xe8562a, 0.9)
+    const rimLight = new THREE.DirectionalLight(0xc9863f, 0.9)
     rimLight.position.set(6, 3, -4)
     scene.add(rimLight)
 
@@ -148,7 +148,7 @@ export default function HeroKeyboard3D() {
     scene.add(stage)
 
     const baseMat = new THREE.MeshStandardMaterial({
-      color: '#231910',
+      color: '#2f3f47',
       roughness: 0.5,
       metalness: 0.08,
       envMapIntensity: 0.7,
@@ -169,12 +169,12 @@ export default function HeroKeyboard3D() {
       )
 
       const mat = new THREE.MeshPhysicalMaterial({
-        color: '#f3e7d3',
+        color: '#ecd9c0',
         roughness: 0.35,
         metalness: 0,
         clearcoat: 0.5,
         envMapIntensity: 0.6,
-        emissive: new THREE.Color(KEY_ACCENTS[i] ?? '#e8562a'),
+        emissive: new THREE.Color(KEY_ACCENTS[i] ?? '#b4662a'),
         emissiveIntensity: 0,
       })
       const mesh = new THREE.Mesh(new RoundedBoxGeometry(KEY_SIZE, KEY_HEIGHT, KEY_SIZE, 4, 0.08), mat)

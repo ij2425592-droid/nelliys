@@ -4,34 +4,35 @@
    ───────────────────────────────────────────── */
 
 :root {
-  /* Brand colours */
-  --c-terracotta: #c8401a;
-  --c-terracotta-deep: #a9320d;
-  --c-mahogany: #8b2e0a;
-  --c-saffron: #f5c218;
-  /* Background system (UX review): one warm near-black page ground,
-     one step lighter for raised surfaces. Less saturated/muddy than
-     the old red-brown pair, so cream text hits ~17:1 and the saffron
-     accents read cleaner. Every dark surface derives from these. */
-  --c-espresso: #120d0a;
-  --c-espresso-2: #1d150f;
-  --c-cream: #fdf4ec;
+  /* Brand colours — Slate / Alabaster / Cognac palette (sampled from
+     the reference swatches): deep slate ground, warm alabaster text,
+     cognac + antique-gold accents. */
+  --c-terracotta: #945529;
+  --c-terracotta-deep: #743f1e;
+  --c-mahogany: #5f3719;
+  --c-saffron: #cd9f57;
+  /* Background system: slate sampled at #394a52, deepened ~38% for the
+     page ground so alabaster text stays ~9:1. Every dark surface
+     derives from these two tokens. */
+  --c-espresso: #232e33;
+  --c-espresso-2: #2f3f47;
+  --c-cream: #ecd9c0;
 
-  /* Text tints — all ≥ 4.5:1 on espresso (review fix) */
-  --c-muted: rgba(253, 244, 236, 0.78);
-  --c-subtle: rgba(253, 244, 236, 0.62);
+  /* Text tints — all ≥ 4.5:1 on slate ground */
+  --c-muted: rgba(236, 217, 192, 0.78);
+  --c-subtle: rgba(236, 217, 192, 0.62);
 
   /* Glass */
   --glass: rgba(255, 255, 255, 0.06);
   --glass-hover: rgba(255, 255, 255, 0.11);
   --border-glass: rgba(255, 255, 255, 0.14);
-  --border-gold: rgba(245, 194, 24, 0.34);
+  --border-gold: rgba(205, 159, 87, 0.34);
 
   /* Gradients.
      --grad-btn is only used behind white text: both stops ≥ 4.5:1.
      --grad-fire is for large display text and decoration. */
   --grad-btn: linear-gradient(135deg, #c8401a, #a9320d);
-  --grad-fire: linear-gradient(110deg, #f5c218 0%, #f08c1d 45%, #e8562a 100%);
+  --grad-fire: linear-gradient(110deg, #eec987 0%, #d69c4a 45%, #b06a2c 100%);
 
   /* Typography */
   --ff-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
