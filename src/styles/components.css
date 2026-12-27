@@ -106,7 +106,7 @@
   transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
 }
 .nav--scrolled {
-  background: rgba(26, 12, 8, 0.85);
+  background: rgba(18, 13, 10, 0.85);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--border-glass);
@@ -206,7 +206,7 @@
   /* Below the page sheet (110) so the tilting home page rides ABOVE
      this backdrop; above the mesh/orbs. */
   z-index: 100;
-  background: #100704;
+  background: var(--c-espresso);
   visibility: hidden;
   /* Reveal sweeps in from the LEFT (not top): hidden = clipped to the
      left edge, open = full width. */
@@ -238,9 +238,9 @@
   inset: 0;
   background: linear-gradient(
     100deg,
-    rgba(16, 7, 4, 0.96) 30%,
-    rgba(16, 7, 4, 0.82) 60%,
-    rgba(16, 7, 4, 0.55) 100%
+    rgba(18, 13, 10, 0.96) 30%,
+    rgba(18, 13, 10, 0.82) 60%,
+    rgba(18, 13, 10, 0.55) 100%
   );
 }
 .menu-overlay__close {

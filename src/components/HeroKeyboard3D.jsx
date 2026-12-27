@@ -148,7 +148,7 @@ export default function HeroKeyboard3D() {
     scene.add(stage)
 
     const baseMat = new THREE.MeshStandardMaterial({
-      color: '#2b170b',
+      color: '#231910',
       roughness: 0.5,
       metalness: 0.08,
       envMapIntensity: 0.7,

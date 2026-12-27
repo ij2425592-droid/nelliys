@@ -9,8 +9,12 @@
   --c-terracotta-deep: #a9320d;
   --c-mahogany: #8b2e0a;
   --c-saffron: #f5c218;
-  --c-espresso: #1a0c08;
-  --c-espresso-2: #241109;
+  /* Background system (UX review): one warm near-black page ground,
+     one step lighter for raised surfaces. Less saturated/muddy than
+     the old red-brown pair, so cream text hits ~17:1 and the saffron
+     accents read cleaner. Every dark surface derives from these. */
+  --c-espresso: #120d0a;
+  --c-espresso-2: #1d150f;
   --c-cream: #fdf4ec;
 
   /* Text tints — all ≥ 4.5:1 on espresso (review fix) */

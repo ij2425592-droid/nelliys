@@ -93,16 +93,19 @@ button {
   top: 0;
 }
 
-/* Ambient background */
+/* Ambient background — ONE intentional system (UX review): a soft
+   terracotta glow top-right and a whisper of saffron bottom-left,
+   with the mesh gradients aligned to the same two light sources so
+   the light feels directional, not random. Alphas halved vs the old
+   setup so photos/cards sit on calm ground, not orange blobs. */
 .mesh-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(200, 64, 26, 0.16) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 25%, rgba(139, 46, 10, 0.16) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 55% at 50% 90%, rgba(245, 194, 24, 0.06) 0%, transparent 55%);
+    radial-gradient(ellipse 75% 55% at 85% 10%, rgba(200, 64, 26, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 10% 90%, rgba(245, 194, 24, 0.05) 0%, transparent 55%);
 }
 .orb {
   position: fixed;
@@ -110,21 +113,21 @@ button {
   pointer-events: none;
   border-radius: 50%;
   filter: blur(90px);
-  opacity: 0.5;
+  opacity: 0.32;
 }
 .orb-1 {
   width: 420px;
   height: 420px;
   top: -140px;
   right: -120px;
-  background: rgba(200, 64, 26, 0.35);
+  background: rgba(200, 64, 26, 0.2);
 }
 .orb-2 {
   width: 380px;
   height: 380px;
   bottom: 8%;
   left: -160px;
-  background: rgba(139, 46, 10, 0.4);
+  background: rgba(245, 194, 24, 0.1);
 }
 
 /* Sections */
