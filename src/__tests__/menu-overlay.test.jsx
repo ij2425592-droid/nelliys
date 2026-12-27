@@ -1,12 +1,31 @@
+import { useRef, useState } from 'react'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect } from 'vitest'
-import Navbar from '../components/Navbar.jsx'
+import MenuButton from '../components/MenuButton.jsx'
+import MenuOverlay from '../components/MenuOverlay.jsx'
+
+/** Mirrors how App.jsx wires the fixed pill + overlay together. */
+function Harness() {
+  const [open, setOpen] = useState(false)
+  const triggerRef = useRef(null)
+  return (
+    <>
+      <MenuOverlay
+        open={open}
+        onClose={() => setOpen(false)}
+        onNavigate={() => setOpen(false)}
+        triggerRef={triggerRef}
+      />
+      <MenuButton ref={triggerRef} open={open} onToggle={() => setOpen((o) => !o)} />
+    </>
+  )
+}
 
 describe('full-screen menu overlay', () => {
   it('MENU pill opens the overlay; Escape and link clicks close it', async () => {
     const user = userEvent.setup()
-    render(<Navbar />)
+    render(<Harness />)
 
     const trigger = screen.getByRole('button', { name: /open menu/i })
     expect(trigger).toHaveAttribute('aria-expanded', 'false')

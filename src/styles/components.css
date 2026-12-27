@@ -129,9 +129,16 @@
   align-items: center;
   gap: 1.15rem;
   flex: none;
+  /* Clear the fixed MENU pill that now lives outside the sheet. */
+  margin-left: 8.25rem;
 }
 
-.nav__menu-btn {
+/* Fixed MENU pill — lives outside the page sheet so it never tilts. */
+.menu-btn {
+  position: fixed;
+  top: calc((var(--nav-h) - 38px) / 2);
+  left: var(--page-x);
+  z-index: 130;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -145,19 +152,25 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
 }
-.nav__menu-btn:hover {
+.menu-btn:hover {
   border-color: var(--border-gold);
   color: var(--c-saffron);
 }
-.nav__menu-icon {
+.menu-btn:focus-visible {
+  outline: 2px solid var(--c-saffron);
+  outline-offset: 3px;
+}
+.menu-btn__icon {
   display: inline-flex;
   flex-direction: column;
   gap: 4px;
   width: 16px;
 }
-.nav__menu-icon span {
+.menu-btn__icon span {
   display: block;
   height: 2px;
   width: 100%;
@@ -165,10 +178,10 @@
   border-radius: 2px;
   transition: transform 0.3s ease;
 }
-.nav__menu-btn.is-open .nav__menu-icon span:first-child {
+.menu-btn.is-open .menu-btn__icon span:first-child {
   transform: translateY(3px) rotate(45deg);
 }
-.nav__menu-btn.is-open .nav__menu-icon span:last-child {
+.menu-btn.is-open .menu-btn__icon span:last-child {
   transform: translateY(-3px) rotate(-45deg);
 }
 
@@ -190,7 +203,9 @@
 .menu-overlay {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  /* Below the page sheet (110) so the tilting home page rides ABOVE
+     this backdrop; above the mesh/orbs. */
+  z-index: 100;
   background: #100704;
   visibility: hidden;
   /* Reveal sweeps in from the LEFT (not top): hidden = clipped to the
@@ -212,7 +227,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.3;
+  /* The hidden background is held at a slight angle, revealed as the
+     home page sheet tilts away over it. */
+  transform: rotate(-2deg) scale(1.15);
+  opacity: 0.5;
 }
 .menu-overlay__bg::after {
   content: '';
@@ -220,9 +238,9 @@
   inset: 0;
   background: linear-gradient(
     100deg,
-    rgba(16, 7, 4, 0.97) 30%,
-    rgba(16, 7, 4, 0.88) 65%,
-    rgba(16, 7, 4, 0.72)
+    rgba(16, 7, 4, 0.96) 30%,
+    rgba(16, 7, 4, 0.82) 60%,
+    rgba(16, 7, 4, 0.55) 100%
   );
 }
 .menu-overlay__close {
@@ -255,12 +273,17 @@
 .menu-overlay__inner {
   position: relative;
   height: 100%;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  grid-template-rows: 1fr auto;
-  gap: 1rem 3rem;
-  align-items: center;
-  padding: calc(var(--nav-h) + 1.5rem) var(--page-x) 2rem;
+  /* Flex column (not grid): the preview strip sizes to its content
+     naturally — as a grid item its row collapsed to ~24px and the
+     strip was clipped to a sliver. */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  padding: calc(var(--nav-h) + 1.75rem) var(--page-x) 2rem;
+}
+.menu-overlay__inner > * {
+  flex: none;
 }
 .menu-overlay__eyebrow {
   display: flex;
@@ -299,12 +322,16 @@
 .menu-overlay__list a {
   display: flex;
   align-items: baseline;
+  /* Fit-content: the clickable area hugs the label instead of stretching
+     full-width under the tilted sheet (which sits above the overlay). */
+  width: fit-content;
+  max-width: 100%;
   gap: 1rem;
   padding: 0.1em 0;
   font-family: var(--ff-display);
   /* Big display links, capped by viewport height so all six always fit
      the overlay without overlapping the footer on short screens. */
-  font-size: clamp(3rem, min(6.4vw, 10vh), 6.4rem);
+  font-size: clamp(3rem, min(5.8vw, 8.8vh), 5.6rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
@@ -338,20 +365,21 @@
   transform: none;
 }
 
+/* Tilted preview strip under the links — swaps photo/headline as you
+   hover each destination (the home page sheet now holds the right
+   side of the screen, so the old vertical panel moved down here). */
 .menu-overlay__panel {
-  justify-self: end;
   position: relative;
-  width: min(560px, 100%);
-  aspect-ratio: 4 / 4.3;
-  transform: rotate(-7deg);
+  width: min(580px, 100%);
+  transform: rotate(-2deg);
   border-radius: 18px;
   overflow: hidden;
   background: linear-gradient(160deg, #ff7a26, #e63e12);
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
 }
 .menu-overlay__panel-inner {
-  position: absolute;
-  inset: 0;
+  display: flex;
+  align-items: stretch;
   animation: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes panel-in {
@@ -365,54 +393,41 @@
   }
 }
 .menu-overlay__panel-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  flex: none;
+  width: 180px;
   object-fit: cover;
 }
-.menu-overlay__panel-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    165deg,
-    rgba(255, 106, 26, 0.32) 0%,
-    rgba(20, 6, 2, 0.18) 42%,
-    rgba(20, 6, 2, 0.92) 80%
-  );
-}
 .menu-overlay__panel-content {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 2rem;
+  padding: 1.1rem 1.4rem;
+  align-self: center;
 }
 .menu-overlay__panel-eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--c-saffron);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 .menu-overlay__panel-word {
   font-family: var(--ff-display);
-  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1;
   text-transform: uppercase;
   color: var(--c-cream);
 }
 .menu-overlay__panel-blurb {
-  margin-top: 0.8rem;
+  margin-top: 0.55rem;
   max-width: 34ch;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: rgba(253, 243, 229, 0.88);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(253, 243, 229, 0.92);
 }
 
 .menu-overlay__foot {
   position: relative;
   z-index: 2;
-  grid-column: 1 / -1;
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 1.2rem 3.5rem;
@@ -438,9 +453,6 @@
 
 @media (max-width: 900px) {
   .menu-overlay__inner {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    align-items: start;
     overflow-y: auto;
     padding-top: calc(var(--nav-h) + 2.3rem);
     gap: 1.3rem;
@@ -450,19 +462,33 @@
     padding: 0.08em 0;
   }
   .menu-overlay__panel {
-    justify-self: center;
-    width: min(420px, 88vw);
-    /* Explicit height (not aspect-ratio): aspect-ratio alone does not
-       contribute height to the grid track sizing here, which collapsed
-       the row and overlapped the footer onto the panel. */
-    height: min(150px, 38vw);
-    transform: rotate(-4deg);
+    width: min(420px, 100%);
+  }
+  .menu-overlay__panel-img {
+    width: 118px;
   }
   .menu-overlay__panel-word {
-    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
   }
   .menu-overlay__panel-content {
-    padding: 1.3rem;
+    padding: 0.9rem 1.1rem;
+  }
+  .menu-overlay__panel-blurb {
+    font-size: 0.88rem;
+  }
+}
+
+/* Small phones: compact preview strip (word only) so links + strip
+   fit above the tilted sheet without scrolling. */
+@media (max-width: 640px) {
+  .menu-overlay__panel-img {
+    width: 96px;
+  }
+  .menu-overlay__panel-blurb {
+    display: none;
+  }
+  .menu-overlay__panel-content {
+    padding: 0.8rem 1rem;
   }
 }
 
@@ -475,6 +501,42 @@
   .menu-overlay.is-open .menu-overlay__list li,
   .menu-overlay__panel-inner {
     animation: none;
+  }
+}
+
+/* ── Page sheet tilt (menu open) ───────────── */
+/* The whole home page rides above the overlay backdrop (z 100) as a
+   tilted card. transform + will-change exist ONLY while open, so the
+   fixed navbar inside keeps normal viewport positioning when closed.
+   transform-origin top-left: the sheet hinges from the top-left
+   corner, like the reference screenshot. */
+.page-sheet {
+  position: relative;
+  z-index: 110;
+  /* Transparent while closed so the fixed mesh/orb ambience shows
+     through; opaque only while tilted, so the backdrop photo cannot
+     bleed through the page's transparent sections. */
+  background: transparent;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s ease;
+}
+.page-sheet.is-menu-open {
+  background: var(--c-espresso);
+  transform: translate(40vw, 9vh) rotate(-3.5deg) scale(0.88);
+  transform-origin: top left;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.55);
+  outline: 1px solid var(--border-glass);
+  will-change: transform;
+}
+@media (max-width: 900px) {
+  .page-sheet.is-menu-open {
+    transform: translateY(62dvh) rotate(-2deg) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-sheet {
+    transition: none;
   }
 }
 

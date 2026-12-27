@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { CONTACT, FOOTER_LINKS } from '../content/site.js'
 
 /**
- * Full-screen menu overlay (FuzzPro-style): giant numbered links on the
- * left, a tilted fire-orange preview panel on the right that swaps its
- * dish photo + headline as you hover/focus each link. Opens from the
- * navbar's left-side MENU pill; closes via its Close pill, Escape, or
- * picking a destination. While closed the panel is visibility:hidden +
- * inert, body scroll is locked while open, focus returns to the trigger.
+ * Full-screen menu revealed when the home page sheet tilts away
+ * (App.jsx): the dining-room photo sits at a slight angle behind
+ * giant numbered links on the left; hovering/focusing a link swaps
+ * the tilted preview strip beneath the list. The fixed MENU pill
+ * (MenuButton.jsx) is the close control. While closed the panel is
+ * visibility:hidden + inert; focus lands on the first link on open
+ * and returns to the MENU pill on close. App owns scroll lock/restore.
  */
 const PREVIEWS = {
   '#home': {
@@ -48,28 +49,26 @@ const PREVIEWS = {
   },
 }
 
-export default function MenuOverlay({ open, onClose, triggerRef }) {
+export default function MenuOverlay({ open, onClose, onNavigate, triggerRef }) {
   const rootRef = useRef(null)
-  const closeRef = useRef(null)
+  const firstLinkRef = useRef(null)
+  const wasOpen = useRef(false)
   const [active, setActive] = useState('#reserve')
 
-  // Inert + scroll-lock while closed; focus the Close pill on open and
-  // hand focus back to the MENU button on close.
+  // Inert while closed; focus the first link on open, hand focus back
+  // to the MENU pill on close.
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
     root.inert = !open
     if (open) {
-      document.body.style.overflow = 'hidden'
-      closeRef.current?.focus()
-    } else {
-      document.body.style.overflow = ''
+      wasOpen.current = true
+      firstLinkRef.current?.focus({ preventScroll: true })
+    } else if (wasOpen.current) {
+      wasOpen.current = false
       if (root.contains(document.activeElement)) {
-        triggerRef?.current?.focus()
+        triggerRef?.current?.focus({ preventScroll: true })
       }
-    }
-    return () => {
-      document.body.style.overflow = ''
     }
   }, [open, triggerRef])
 
@@ -116,16 +115,6 @@ export default function MenuOverlay({ open, onClose, triggerRef }) {
         <img src="/images/dining-room.jpg" alt="" />
       </div>
 
-      <button
-        ref={closeRef}
-        type="button"
-        className="menu-overlay__close"
-        onClick={onClose}
-        aria-label="Close menu"
-      >
-        <span aria-hidden="true">×</span> Close
-      </button>
-
       <div className="menu-overlay__inner">
         <nav aria-label="Menu sections">
           <p className="menu-overlay__eyebrow">
@@ -135,11 +124,15 @@ export default function MenuOverlay({ open, onClose, triggerRef }) {
             {FOOTER_LINKS.map((l, i) => (
               <li key={l.href} style={{ '--i': i }}>
                 <a
+                  ref={i === 0 ? firstLinkRef : undefined}
                   href={l.href}
                   className={active === l.href ? 'is-active' : ''}
                   onMouseEnter={() => setActive(l.href)}
                   onFocus={() => setActive(l.href)}
-                  onClick={onClose}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate(l.href)
+                  }}
                 >
                   <small aria-hidden="true">{String(i + 1).padStart(2, '0')}</small>
                   {l.label}
@@ -152,11 +145,10 @@ export default function MenuOverlay({ open, onClose, triggerRef }) {
           </ul>
         </nav>
 
-        {/* Decorative preview — the links themselves carry the meaning. */}
+        {/* Decorative preview strip — the links themselves carry the meaning. */}
         <div className="menu-overlay__panel" aria-hidden="true">
           <div className="menu-overlay__panel-inner" key={active}>
             <img className="menu-overlay__panel-img" src={preview.img} alt="" />
-            <div className="menu-overlay__panel-shade" />
             <div className="menu-overlay__panel-content">
               <p className="menu-overlay__panel-eyebrow">• {preview.eyebrow}</p>
               <p className="menu-overlay__panel-word">{preview.word}</p>

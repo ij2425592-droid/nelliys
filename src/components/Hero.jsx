@@ -1,14 +1,15 @@
 import { Suspense, lazy } from 'react'
 
-// Three.js (~500 kB) loads as its own chunk AFTER first paint; the
-// Suspense fallback is the same platter <img> the 3D plate fades over.
-const HeroPlate3D = lazy(() => import('./HeroPlate3D.jsx'))
+// Three.js (~550 kB) loads as its own chunk AFTER first paint; the
+// Suspense fallback is the platter <img> shown until it arrives.
+const HeroKeyboard3D = lazy(() => import('./HeroKeyboard3D.jsx'))
 
 /**
- * Hero: split layout — copy on the left, a scroll-choreographed 3D platter
- * (real WebGL, HeroPlate3D) with floating glass chips on the right.
- * Stats live in their own band below (they used to overlap the buttons
- * on small laptops — review fix).
+ * Hero: split layout — copy on the left, a scroll-choreographed 3D
+ * keyboard (real WebGL, HeroKeyboard3D — every keycap is a signature
+ * dish) with floating glass chips on the right. Stats live in their
+ * own band below (they used to overlap the buttons on small laptops
+ * — review fix).
  */
 export default function Hero() {
   return (
@@ -51,12 +52,12 @@ export default function Hero() {
           <Suspense
             fallback={
               <div
-                className="plate3d"
+                className="keyboard3d"
                 role="img"
-                aria-label="A shared Ethiopian injera platter topped with colourful wats, stews and salad"
+                aria-label="A 3D keyboard where every keycap is a signature dish, from Doro Wat to Ethiopian coffee"
               >
                 <img
-                  className="plate3d__fallback"
+                  className="keyboard3d__fallback-img"
                   src="/images/hero-platter.jpg"
                   alt=""
                   width="900"
@@ -65,7 +66,7 @@ export default function Hero() {
               </div>
             }
           >
-            <HeroPlate3D />
+            <HeroKeyboard3D />
           </Suspense>
           <div className="hero__chip hero__chip--1" aria-hidden="true">
             <b>72-hour</b>
@@ -79,9 +80,6 @@ export default function Hero() {
             <b>Nightly</b>
             <span>coffee ceremony</span>
           </div>
-          <p className="hero__hint" aria-hidden="true">
-            Drag the platter · Scroll to turn it
-          </p>
         </div>
       </div>
     </section>
