@@ -130,7 +130,7 @@ export default function HeroKeyboard3D() {
     pmrem.dispose()
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
-    camera.position.set(0, 2.4, 5.3)
+    camera.position.set(0, 2.4, 5.45)
     camera.lookAt(0, 0, 0)
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x3a1c0d, 0.35))
@@ -192,7 +192,7 @@ export default function HeroKeyboard3D() {
       group.add(top)
 
       swivel.add(group)
-      keys.push({ group, mat, press: 0 })
+      keys.push({ group, mat, press: 0, s: 1 })
     })
 
     const shadowMat = new THREE.MeshBasicMaterial({
@@ -271,7 +271,7 @@ export default function HeroKeyboard3D() {
 
     const raycaster = new THREE.Raycaster()
     const ndc = new THREE.Vector2()
-    const cur = { pitch: 1.05, roll: 0, x: 0, y: 0, s: 1 }
+    const cur = { pitch: 1.05, roll: 0, x: 0, y: 0, s: 1.3 }
     const clock = new THREE.Clock()
     let raf = 0
 
@@ -301,11 +301,12 @@ export default function HeroKeyboard3D() {
       }
 
       // Inclined at 60 degrees (1.05 rad) so the dish keycaps face the
-      // visitor. On scroll the keyboard turns gently but does NOT
-      // shrink away — at 100% scroll the dishes stay big and readable.
+      // visitor. The whole keyboard (menus included) sits at 1.3x and
+      // grows slightly more on scroll toward the menu section — it
+      // never shrinks away, so at 100% scroll the dishes stay big.
       cur.x = damp(cur.x, 0.35 * p, 5.5, delta)
       cur.y = damp(cur.y, -0.55 * p, 5.5, delta)
-      cur.s = damp(cur.s, 1 + 0.02 * p, 5.5, delta)
+      cur.s = damp(cur.s, 1.3 + 0.07 * p, 5.5, delta)
       cur.pitch = damp(cur.pitch, 1.05 + 0.1 * p, 5.5, delta)
       cur.roll = damp(cur.roll, -0.06 * p, 5.5, delta)
       mouse.x = damp(mouse.x, mouse.tx, 7, delta)
@@ -325,8 +326,11 @@ export default function HeroKeyboard3D() {
 
       keys.forEach((key, i) => {
         const activeKey = i === hoveredIdx
-        key.press = damp(key.press, activeKey ? -0.1 : 0, 14, delta)
+        key.press = damp(key.press, activeKey ? -0.08 : 0, 14, delta)
         key.group.position.y = BASE_Y + key.press
+        // Hovered dish pops to 1.2x (still fits its slot: 0.64*1.2 < 0.78 spacing).
+        key.s = damp(key.s, activeKey ? 1.2 : 1, 12, delta)
+        key.group.scale.setScalar(key.s)
         key.mat.emissiveIntensity = damp(key.mat.emissiveIntensity, activeKey ? 0.5 : 0, 10, delta)
       })
 
