@@ -193,14 +193,16 @@
   z-index: 120;
   background: #100704;
   visibility: hidden;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.55s;
+  /* Reveal sweeps in from the LEFT (not top): hidden = clipped to the
+     left edge, open = full width. */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.6s;
   overflow: hidden;
 }
 .menu-overlay.is-open {
   visibility: visible;
   clip-path: inset(0 0 0 0);
-  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .menu-overlay__bg {
   position: absolute;
@@ -287,7 +289,7 @@
 @keyframes menu-rise {
   from {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateX(-70px);
   }
   to {
     opacity: 1;
@@ -298,11 +300,13 @@
   display: flex;
   align-items: baseline;
   gap: 1rem;
-  padding: 0.16em 0;
+  padding: 0.1em 0;
   font-family: var(--ff-display);
-  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  /* Big display links, capped by viewport height so all six always fit
+     the overlay without overlapping the footer on short screens. */
+  font-size: clamp(3rem, min(6.4vw, 10vh), 6.4rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
@@ -337,8 +341,8 @@
 .menu-overlay__panel {
   justify-self: end;
   position: relative;
-  width: min(500px, 100%);
-  aspect-ratio: 4 / 4.4;
+  width: min(560px, 100%);
+  aspect-ratio: 4 / 4.3;
   transform: rotate(-7deg);
   border-radius: 18px;
   overflow: hidden;
@@ -353,7 +357,7 @@
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(26px) scale(0.98);
+    transform: translateX(-48px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -442,8 +446,8 @@
     gap: 1.3rem;
   }
   .menu-overlay__list a {
-    font-size: clamp(1.95rem, 8.6vw, 2.9rem);
-    padding: 0.1em 0;
+    font-size: clamp(2.3rem, 10.5vw, 3.2rem);
+    padding: 0.08em 0;
   }
   .menu-overlay__panel {
     justify-self: center;
@@ -451,7 +455,7 @@
     /* Explicit height (not aspect-ratio): aspect-ratio alone does not
        contribute height to the grid track sizing here, which collapsed
        the row and overlapped the footer onto the panel. */
-    height: min(176px, 45vw);
+    height: min(150px, 38vw);
     transform: rotate(-4deg);
   }
   .menu-overlay__panel-word {
