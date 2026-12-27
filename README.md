@@ -127,7 +127,16 @@ Section ids (used by every `#` link): `home`, `about`, `menu`, `experience`,
 
 - Percentage **preloader** (once per session, skipped for reduced motion)
 - Desktop **glow cursor** that grows over interactive elements
-- **3D parallax hero** with a tilting platter scene and floating glass chips
+- **3D parallax hero** with floating glass chips
+- **Rotating WebGL platter** (`src/components/HeroPlate3D.jsx`): the hero food
+  photo is textured onto a 3D brass-rimmed plate (Three.js, lazy-loaded chunk)
+  that slowly spins, can be **dragged to spin** with inertia, reacts to mouse
+  parallax, and choreographs on scroll (drifts, pitches face-on and spins
+  faster as the hero exits — per-section pose + damped-lerp technique studied
+  from [Txemalon/3d-portfolio](https://github.com/Txemalon/3d-portfolio)).
+  Reduced-motion/no-WebGL visitors get the plain photo; the canvas pauses
+  off-screen. Full technique notes live in the workspace skill
+  `skills/immersive-3d-scroll-sites/`.
 - Infinite **marquee** ticker
 - **Scroll-driven 3D ring** of dish photos ("scroll to turn the table")
 - Numbered experience cards, **count-up stats** band, oversized quote guest book

@@ -1,13 +1,16 @@
-import { useTilt } from '../hooks/useTilt.js'
+import { Suspense, lazy } from 'react'
+
+// Three.js (~500 kB) loads as its own chunk AFTER first paint; the
+// Suspense fallback is the same platter <img> the 3D plate fades over.
+const HeroPlate3D = lazy(() => import('./HeroPlate3D.jsx'))
 
 /**
- * Hero: split layout — copy on the left, a 3D-tilted platter scene with
- * floating glass chips on the right. Stats moved out of the hero entirely
- * (they used to overlap the buttons on small laptops — review fix).
+ * Hero: split layout — copy on the left, a scroll-choreographed 3D platter
+ * (real WebGL, HeroPlate3D) with floating glass chips on the right.
+ * Stats live in their own band below (they used to overlap the buttons
+ * on small laptops — review fix).
  */
 export default function Hero() {
-  const sceneRef = useTilt(5)
-
   return (
     <section className="hero" id="home">
       <div className="hero__glow" aria-hidden="true" />
@@ -44,15 +47,26 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="hero__scene" ref={sceneRef}>
-          <div className="hero__platter">
-            <img
-              src="/images/hero-platter.jpg"
-              alt="A shared Ethiopian injera platter topped with colourful wats, stews and salad"
-              width="900"
-              height="700"
-            />
-          </div>
+        <div className="hero__scene">
+          <Suspense
+            fallback={
+              <div
+                className="plate3d"
+                role="img"
+                aria-label="A shared Ethiopian injera platter topped with colourful wats, stews and salad"
+              >
+                <img
+                  className="plate3d__fallback"
+                  src="/images/hero-platter.jpg"
+                  alt=""
+                  width="900"
+                  height="700"
+                />
+              </div>
+            }
+          >
+            <HeroPlate3D />
+          </Suspense>
           <div className="hero__chip hero__chip--1" aria-hidden="true">
             <b>72-hour</b>
             <span>fermented injera</span>
@@ -65,6 +79,9 @@ export default function Hero() {
             <b>Nightly</b>
             <span>coffee ceremony</span>
           </div>
+          <p className="hero__hint" aria-hidden="true">
+            Drag the platter · Scroll to turn it
+          </p>
         </div>
       </div>
     </section>
