@@ -79,11 +79,11 @@ function makeKeyTexture(key) {
     ctx.fillRect(0, 0, 512, 512)
     ctx.textAlign = 'center'
     ctx.fillStyle = '#fdf4ec'
-    ctx.font = '700 52px "DM Sans", Arial, sans-serif'
-    ctx.fillText(key.name, 256, 428)
+    ctx.font = '700 60px "DM Sans", Arial, sans-serif'
+    ctx.fillText(key.name, 256, 424)
     ctx.fillStyle = '#f5c218'
-    ctx.font = '600 34px "DM Sans", Arial, sans-serif'
-    ctx.fillText(key.price, 256, 476)
+    ctx.font = '600 38px "DM Sans", Arial, sans-serif'
+    ctx.fillText(key.price, 256, 474)
     texture.needsUpdate = true
   }
   draw(null)
@@ -130,7 +130,7 @@ export default function HeroKeyboard3D() {
     pmrem.dispose()
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100)
-    camera.position.set(0, 2.55, 5.9)
+    camera.position.set(0, 2.2, 5.05)
     camera.lookAt(0, 0, 0)
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x3a1c0d, 0.35))

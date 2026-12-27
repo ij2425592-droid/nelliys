@@ -515,23 +515,31 @@
   z-index: 110;
   /* Transparent while closed so the fixed mesh/orb ambience shows
      through; opaque only while tilted, so the backdrop photo cannot
-     bleed through the page's transparent sections. */
+     bleed through the page's transparent sections. Background is NOT
+     transitioned (instant) and there is no will-change layer: both
+     caused whole-page repaint flicker on the page-tall sheet. */
   background: transparent;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .page-sheet.is-menu-open {
   background: var(--c-espresso);
-  transform: translate(40vw, 9vh) rotate(-3.5deg) scale(0.88);
+  /* Inclined ~60°: the sheet leans back in 3D (rotateX) hinged from
+     its top-left corner, like a ramp falling away — the giant links
+     stay fully visible on the left. Height is capped to one viewport
+     while open (scroll is locked at the top anyway), which shrinks
+     the composited layer from page-height to screen-height and
+     eliminates the repaint blink. */
+  height: 100dvh;
+  transform: perspective(1500px) translate(34vw, 6vh) rotateX(58deg) rotate(-2.5deg) scale(0.94);
   transform-origin: top left;
   border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 50px 140px rgba(0, 0, 0, 0.55);
   outline: 1px solid var(--border-glass);
-  will-change: transform;
 }
 @media (max-width: 900px) {
   .page-sheet.is-menu-open {
-    transform: translateY(62dvh) rotate(-2deg) scale(0.96);
+    transform: perspective(1200px) translateY(58dvh) rotateX(52deg) rotate(-2deg) scale(0.97);
   }
 }
 @media (prefers-reduced-motion: reduce) {
