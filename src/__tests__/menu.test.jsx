@@ -20,6 +20,22 @@ describe('Menu filters', () => {
     expect(screen.getAllByRole('article')).toHaveLength(7)
   })
 
+  it('renders the Signature Collection rows with tagline, price and stage link', () => {
+    render(<Menu />)
+
+    expect(
+      screen.getByRole('heading', { name: /signature collection/i }),
+    ).toBeInTheDocument()
+    // Stage pill links to the first dish's collection row.
+    expect(screen.getByRole('link', { name: /explore dish/i })).toHaveAttribute(
+      'href',
+      '#dish-doro-wat',
+    )
+    expect(screen.getByText('Bold, rich, unforgettable.')).toBeInTheDocument()
+    expect(screen.getByText('ETB 480')).toBeInTheDocument()
+    expect(screen.getByText('ETB 120')).toBeInTheDocument()
+  })
+
   it('marks the active filter with aria-pressed', async () => {
     const user = userEvent.setup()
     render(<Menu />)

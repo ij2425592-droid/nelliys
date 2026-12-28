@@ -1,6 +1,9 @@
 /**
  * Menu content — edit dishes, prices and photos here (see README).
  * Photos live in public/images/.
+ * `giant`/`theme`/`dot`/`headline`/`tagline` drive the Sushi-Verse-style
+ * menu stage (giant word + centred plate, colour per dish) and the
+ * Signature Collection rows below it.
  */
 
 export const CATEGORIES = [
@@ -20,6 +23,11 @@ export const DISHES = [
     price: 'ETB 480',
     desc: 'Slow-braised chicken in rich berbere sauce, butter-poached eggs, served atop fresh injera',
     img: '/images/doro-wat.jpg',
+    giant: 'DORO WAT',
+    theme: '#650f14',
+    dot: '#ff6b5e',
+    headline: 'BOLD. RICH. UNFORGETTABLE.',
+    tagline: 'Bold, rich, unforgettable.',
     alt: 'Doro wat — chicken in glossy dark-red berbere stew with eggs, beside folded injera',
   },
   {
@@ -30,6 +38,11 @@ export const DISHES = [
     price: 'ETB 420',
     desc: 'Ethiopian steak tartare seasoned with mitmita and spiced butter, with gomen on the side',
     img: '/images/kitfo.jpg',
+    giant: 'KITFO',
+    theme: '#1c0d13',
+    dot: '#c39bd3',
+    headline: 'SEASONED. SPICED. UNMISTAKABLE.',
+    tagline: 'Seasoned, spiced, unmistakable.',
     alt: 'Kitfo — minced beef with red mitmita spice, collard greens and kocho on a dark plate',
   },
   {
@@ -40,6 +53,11 @@ export const DISHES = [
     price: 'ETB 390',
     desc: 'Seared beef cubes with onions, jalapeño and rosemary, served sizzling from the pan',
     img: '/images/tibs.jpg',
+    giant: 'BEEF TIBS',
+    theme: '#822a0d',
+    dot: '#ffa26b',
+    headline: 'FRESHNESS IN EVERY BITE.',
+    tagline: 'Freshness in every bite.',
     alt: 'Beef tibs — seared beef cubes with onions and jalapeño in a small cast-iron pan',
   },
   {
@@ -50,6 +68,11 @@ export const DISHES = [
     price: 'ETB 280',
     desc: 'Fasting platter with six seasonal vegetable wats arranged on fresh injera',
     img: '/images/beyaynetu.jpg',
+    giant: 'BEYAYNETU',
+    theme: '#0a3d2b',
+    dot: '#34d399',
+    headline: 'LEGEND IN EVERY PLATTER.',
+    tagline: 'A legend in every platter.',
     alt: 'Beyaynetu — vegetarian platter of colourful vegetable stews arranged on injera',
   },
   {
@@ -60,6 +83,11 @@ export const DISHES = [
     price: 'ETB 240',
     desc: 'Silky chickpea and berbere stew, a fasting-table favourite made the slow way',
     img: '/images/shiro.jpg',
+    giant: 'SHIRO WOT',
+    theme: '#6e4a0d',
+    dot: '#f2c14e',
+    headline: 'SILKY. SLOW. MADE THE SLOW WAY.',
+    tagline: 'Silky, and made the slow way.',
     alt: 'Shiro wot — golden chickpea stew in a black clay pot beside injera',
   },
   {
@@ -70,6 +98,11 @@ export const DISHES = [
     price: 'ETB 180',
     desc: 'Torn injera tossed with berbere-spiced stew and fresh chili',
     img: '/images/injera-firfir.jpg',
+    giant: 'INJERA FIRFIR',
+    theme: '#57102e',
+    dot: '#ff7eb0',
+    headline: 'TORN. TOSSED. FULL OF FIRE.',
+    tagline: 'Torn, tossed, full of fire.',
     alt: 'Injera firfir — torn injera pieces tossed in spiced stew on a dark plate',
   },
   {
@@ -80,6 +113,11 @@ export const DISHES = [
     price: 'ETB 120',
     desc: 'Full traditional jebena ceremony, three rounds with frankincense',
     img: '/images/coffee.jpg',
+    giant: 'COFFEE',
+    theme: '#1e0f07',
+    dot: '#cd9f57',
+    headline: 'THREE ROUNDS. ONE CEREMONY.',
+    tagline: 'Three rounds, one ceremony.',
     alt: 'Coffee ceremony — jebena pot pouring coffee into a small cup among roasted beans',
   },
 ]

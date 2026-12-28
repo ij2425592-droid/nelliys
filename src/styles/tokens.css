@@ -36,6 +36,8 @@
 
   /* Typography */
   --ff-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  /* Condensed heavy sans for giant menu words (Sushi-Verse style) */
+  --ff-condensed: 'Anton', 'Arial Narrow', 'Helvetica Neue Condensed', sans-serif;
   --ff-body: 'DM Sans', system-ui, -apple-system, sans-serif;
 
   /* Layout */
