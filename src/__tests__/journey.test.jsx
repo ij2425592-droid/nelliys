@@ -16,41 +16,30 @@ function motionMock(reduced) {
   }))
 }
 
-describe('journeyFrame (scroll progress → camera)', () => {
+describe('journeyFrame (scroll progress → overlay timing)', () => {
   it('starts on the street with the menu hidden', () => {
     const f = journeyFrame(0)
-    expect(f.stages[0].opacity).toBe(1)
-    expect(f.stages[4].opacity).toBe(0)
+    expect(f.menuOpacity).toBe(0)
+    expect(f.doorwayFlash).toBe(0)
     expect(f.hint).toBe(1)
     expect(f.captions[0]).toBe(1)
   })
 
-  it('rushes through the doorway mid-zoom (blur + fade into interior)', () => {
-    const f = journeyFrame(0.24)
-    expect(f.stages[0].opacity).toBeLessThan(1)
-    expect(f.stages[0].filter).toContain('blur(')
-    expect(f.stages[1].opacity).toBeGreaterThan(0)
+  it('flashes through the doorway at the crossing point', () => {
+    expect(journeyFrame(0.3).doorwayFlash).toBeGreaterThan(0.8)
+    expect(journeyFrame(0.45).doorwayFlash).toBe(0)
   })
 
-  it('is inside the dining room, then on the dish', () => {
-    const inside = journeyFrame(0.36)
-    expect(inside.stages[1].opacity).toBe(1)
-    expect(inside.stages[2].opacity).toBe(0)
-    expect(inside.captions[1]).toBe(1)
-
-    const dish = journeyFrame(0.64)
-    expect(dish.stages[2].opacity).toBe(1)
-    expect(dish.captions[2]).toBeGreaterThan(0.9)
+  it('shows the dining-room caption inside, then the dish caption', () => {
+    expect(journeyFrame(0.5).captions[1]).toBe(1)
+    expect(journeyFrame(0.72).captions[2]).toBe(1)
   })
 
-  it('settles at the table, darkening toward the menu page', () => {
-    const table = journeyFrame(0.82)
-    expect(table.stages[3].opacity).toBe(1)
-    expect(table.captions[3]).toBeGreaterThan(0.9)
-
+  it('settles at the table, then rises the menu page', () => {
+    expect(journeyFrame(0.85).captions[3]).toBe(1)
     const end = journeyFrame(1)
-    expect(end.stages[4].opacity).toBe(1)
-    expect(end.stages[3].filter).toContain('brightness(0.250)')
+    expect(end.menuOpacity).toBe(1)
+    expect(end.menuLift).toBe(0)
     expect(end.hint).toBe(0)
   })
 })
@@ -64,13 +53,10 @@ describe('CinematicJourney render', () => {
     window.matchMedia = motionMock(true)
   })
 
-  it('renders the walk-in scenes, captions, hint and the full menu list', () => {
+  it('renders the journey with the full menu list (jsdom has no WebGL, so the static fallback shows)', () => {
     const { container } = render(<CinematicJourney />)
 
     expect(container.querySelector('.journey')).toBeTruthy()
-    expect(screen.getByText(/scroll to step inside/i)).toBeInTheDocument()
-    expect(screen.getByText(/the dining room/i)).toBeInTheDocument()
-    expect(screen.getByText(/take your seat/i)).toBeInTheDocument()
     // Finale menu carries every dish with its price.
     expect(screen.getByText('Doro Wat')).toBeInTheDocument()
     expect(screen.getAllByText(/ETB \d+/).length).toBeGreaterThanOrEqual(7)

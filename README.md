@@ -71,12 +71,16 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
 - **FAQ accordion** — native `<details>` (keyboard/screen-reader friendly),
   answers limited to facts already stated on the site.
 - **Cinematic journey** (`src/components/CinematicJourney.jsx`) — a
-  scroll-driven walk-in at the top of the page (400vh sticky viewport):
-  street frontage → push through the doorway → dining room → dish → your
-  table → dark Tonight's Menu page, with damped camera easing that
-  reverses on scroll-up. The footer has "Replay the entrance" (scrolls
-  to top). Reduced-motion visitors get a static exterior + menu panel
-  instead of the pinned scroll sequence. Frame math lives in the pure
+  scroll-driven 3D walk-in at the top of the page (400vh sticky viewport,
+  real Three.js scene): the camera dollies along a Catmull-Rom path from
+  the street, through the glowing doorway (flash-masked pass), between
+  dining-room tables to the hero dish, then settles as the dark Tonight's
+  Menu page rises over the table. The generated facade/interior artwork
+  (`public/images/gen-exterior.jpg`, `gen-interior.jpg`) textures the
+  walls; furniture, pendants and the plated dish are geometry. Damped
+  easing reverses on scroll-up. The footer has "Replay the entrance"
+  (scrolls to top). Reduced-motion / no-WebGL visitors get a static
+  exterior + menu panel instead. Overlay timing lives in the pure
   exported `journeyFrame(p)` for testing.
 
 ## Pre-launch checklist (sample content to replace)
@@ -89,8 +93,9 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
 - [ ] **Reviews** — `src/content/reviews.js` contains *sample* guest-book quotes.
       Replace with real quotes; never attribute invented quotes to Google/TripAdvisor.
 - [x] **Dining-room photo** — `public/images/dining-room.jpg` is now a real
-      interior photo (also used, with `restaurant-exterior.jpg` /
-      `restaurant-table.jpg`, by the cinematic entry sequence).
+      interior photo (used in the About/story section; the cinematic
+      journey uses the generated `gen-exterior.jpg` / `gen-interior.jpg`
+      artwork instead).
 - [ ] **Social links** — `src/content/site.js` → `SOCIALS` is empty on purpose
       (dead social buttons were a review finding). Add `{ label, href }` entries
       to show them.

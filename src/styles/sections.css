@@ -1222,35 +1222,35 @@
   overflow: hidden;
   background: var(--c-espresso);
 }
-.journey__stage {
+.journey__canvas {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  will-change: transform, opacity, filter;
+  z-index: 0;
+  background:
+    linear-gradient(to bottom, rgba(18, 13, 10, 0.35), transparent 30%),
+    url('/images/gen-exterior.jpg') center 30% / cover;
 }
-.journey__stage img {
+.journey__canvas canvas {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
-.journey__stage::after {
-  content: '';
+.journey__flash {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, rgba(18, 13, 10, 0.66), transparent 44%),
-    linear-gradient(to bottom, rgba(18, 13, 10, 0.4), transparent 28%);
+  z-index: 4;
+  opacity: 0;
   pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 55%, rgba(255, 214, 150, 0.95), rgba(255, 190, 110, 0.5) 55%, transparent 82%);
 }
-.journey__stage--menu {
-  /* Semi-opaque so the darkened table photo ghosts through on the left. */
-  background:
-    radial-gradient(120% 90% at 72% 8%, rgba(148, 85, 41, 0.3), transparent 55%),
-    linear-gradient(90deg, rgba(35, 46, 51, 0.45), rgba(35, 46, 51, 0.82) 52%, rgba(24, 32, 37, 0.95));
-}
-.journey__stage--menu::after {
-  display: none;
+.journey__menu-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(24, 32, 37, 0.3), rgba(24, 32, 37, 0.72) 58%, rgba(18, 24, 28, 0.93));
 }
 
 .journey__captions {
