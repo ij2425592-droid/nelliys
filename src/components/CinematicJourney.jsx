@@ -7,7 +7,7 @@ import HeroKeyboard3D from './HeroKeyboard3D.jsx'
 /**
  * Scroll-driven 3D cinematic walk-in (inspired by the L'Écrin demo):
  * a real Three.js camera dollies from the street, through the glowing
- * entrance, between dining-room tables to a plated dish, and settles
+ * entrance, between dining-room tables to the hero table, and settles
  * as Tonight's Menu fades in over the table. Scroll progress drives
  * the camera along a Catmull-Rom path with damped easing, so the
  * move reverses when scrolling back up. The facade/interior walls
@@ -29,7 +29,6 @@ export function journeyFrame(p) {
   const menuOpacity = seg(p, 0.86, 0.95)
   const kbOpacity = seg(p, 0.82, 0.9)
   return {
-    doorwayFlash: seg(p, 0.26, 0.295) * (1 - seg(p, 0.305, 0.345)),
     doorOpen: seg(p, 0.19, 0.3),
     captions: [
       1 - seg(p, 0.03, 0.12),
@@ -57,8 +56,8 @@ const CAPTIONS = [
     captionClass: 'journey__caption',
   },
   {
-    eyebrow: 'From our kitchen',
-    title: 'Slow-Simmered, Made Fresh',
+    eyebrow: 'On your table',
+    title: 'Tonight’s Keyboard Menu',
     captionClass: 'journey__caption',
   },
   {
@@ -135,7 +134,7 @@ function buildScene(mount) {
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x14100c)
-  scene.fog = new THREE.Fog(0x171008, 10, 36)
+  scene.fog = new THREE.Fog(0x171008, 16, 42)
 
   const camera = new THREE.PerspectiveCamera(
     58,
@@ -153,7 +152,6 @@ function buildScene(mount) {
   }
   const extTex = loadTex('/images/gen-exterior.jpg')
   const intTex = loadTex('/images/gen-interior.jpg')
-  const dishTex = loadTex('/images/doro-wat.jpg')
 
   const std = (color, opts = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...opts })
@@ -225,7 +223,7 @@ function buildScene(mount) {
   add(new THREE.Mesh(jambGeoV, doorFrameMat), -0.2 - DOOR_W / 2 - 0.02, DOOR_BOT + DOOR_H / 2, -6.06)
   add(new THREE.Mesh(jambGeoV, doorFrameMat), -0.2 + DOOR_W / 2 + 0.02, DOOR_BOT + DOOR_H / 2, -6.06)
   add(new THREE.Mesh(new THREE.BoxGeometry(DOOR_W + 0.32, 0.16, 0.22), doorFrameMat), -0.2, DOOR_BOT + DOOR_H + 0.05, -6.06)
-  add(new THREE.PointLight(0xffb46b, 14, 11, 2), -0.2, 3.4, -3.5)
+  add(new THREE.PointLight(0xffb46b, 10, 11, 2), -0.2, 3.4, -3.5)
   function makeDoor(hingeX, dir) {
     const g = new THREE.Group()
     g.position.set(hingeX, DOOR_BOT, -6.12)
@@ -372,24 +370,13 @@ function buildScene(mount) {
     add(new THREE.Mesh(pendantBulbGeo, pendantBulbMat), x, 3.42, z)
   }
 
-  // Hero table with the dish at the end of the dolly
+  // Hero table at the end of the dolly — the top stays bare for the
+  // dish-keyboard menu that settles over it in the finale.
   const hero = new THREE.Group()
   hero.position.set(0.9, 0, 10.4)
   scene.add(hero)
   add(new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.07, 28), woodMat), 0, 0.8, 0, hero)
   add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.78, 12), darkMat), 0, 0.4, 0, hero)
-  add(
-    new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.36, 0.05, 28), std(0xe8e2d4, { roughness: 0.35 })),
-    0, 0.86, 0, hero,
-  )
-  const food = add(
-    new THREE.Mesh(
-      new THREE.CircleGeometry(0.41, 28),
-      new THREE.MeshStandardMaterial({ map: dishTex, roughness: 0.55 }),
-    ),
-    0, 0.895, 0, hero,
-  )
-  food.rotation.x = -Math.PI / 2
   const flameGeo = new THREE.SphereGeometry(0.014, 8, 8)
   const flameMat = new THREE.MeshBasicMaterial({ color: 0xffa63d })
   for (const [cx, cz] of [[-0.52, 0.48], [0.55, 0.42]]) {
@@ -435,39 +422,27 @@ function buildScene(mount) {
   const dust = new THREE.Points(dustGeo, dustMat)
   scene.add(dust)
 
-  // Steam wisp over the hero dish
-  const steamCount = 14
-  const steamPos = new Float32Array(steamCount * 3)
-  const steamGeo = new THREE.BufferGeometry()
-  steamGeo.setAttribute('position', new THREE.BufferAttribute(steamPos, 3))
-  const steamMat = new THREE.PointsMaterial({
-    color: 0xfff2dd, size: 0.09, map: softTex, transparent: true, opacity: 0.26, depthWrite: false,
-  })
-  const steam = new THREE.Points(steamGeo, steamMat)
-  steam.position.set(0.9, 0.95, 10.4)
-  scene.add(steam)
-
   // Camera path: street → doorway → hall → hero table.
   const posCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(2.2, 2.0, -17.5),
-    new THREE.Vector3(1.2, 1.85, -10.5),
-    new THREE.Vector3(-0.2, 1.8, -4.6),
-    new THREE.Vector3(-2.2, 2.0, 1.5),
-    new THREE.Vector3(1.8, 1.75, 6.0),
-    new THREE.Vector3(1.2, 1.55, 8.8),
-    new THREE.Vector3(0.92, 1.48, 9.2),
+    new THREE.Vector3(0.6, 2.0, -17.5),
+    new THREE.Vector3(0.25, 1.9, -11),
+    new THREE.Vector3(-0.1, 1.85, -6.2),
+    new THREE.Vector3(-0.1, 1.8, -1.5),
+    new THREE.Vector3(0.1, 1.7, 4),
+    new THREE.Vector3(0.35, 1.6, 7.2),
+    new THREE.Vector3(0.55, 1.58, 8.7),
   ])
   const lookCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 2.6, -6),
-    new THREE.Vector3(0, 1.8, -6),
-    new THREE.Vector3(0.3, 1.7, 4),
-    new THREE.Vector3(0.7, 1.45, 8),
-    new THREE.Vector3(0.9, 1.0, 10.4),
+    new THREE.Vector3(-0.2, 2.4, -6),
+    new THREE.Vector3(-0.2, 2.0, -6),
+    new THREE.Vector3(0, 1.7, 2),
+    new THREE.Vector3(0.3, 1.3, 7),
+    new THREE.Vector3(0.75, 1.05, 10.3),
+    new THREE.Vector3(0.85, 0.98, 10.4),
     new THREE.Vector3(0.9, 0.95, 10.4),
-    new THREE.Vector3(0.9, 0.92, 10.4),
   ])
 
-  return { renderer, scene, camera, flames, steamPos, steamGeo, dustMat, posCurve, lookCurve, doorA, doorB }
+  return { renderer, scene, camera, flames, dustMat, posCurve, lookCurve, doorA, doorB }
 }
 
 export default function CinematicJourney() {
@@ -475,7 +450,6 @@ export default function CinematicJourney() {
   const [failed, setFailed] = useState(false)
   const sectionRef = useRef(null)
   const mountRef = useRef(null)
-  const flashRef = useRef(null)
   const hintRef = useRef(null)
   const captionRefs = useRef([])
   const menuLayerRef = useRef(null)
@@ -494,7 +468,7 @@ export default function CinematicJourney() {
       setFailed(true)
       return undefined
     }
-    const { renderer, scene, camera, flames, steamPos, steamGeo, dustMat, posCurve, lookCurve, doorA, doorB } = built
+    const { renderer, scene, camera, flames, dustMat, posCurve, lookCurve, doorA, doorB } = built
 
     const onResize = () => {
       const w = mount.clientWidth || 1
@@ -532,7 +506,6 @@ export default function CinematicJourney() {
       const doorE = frame.doorOpen * frame.doorOpen * (3 - 2 * frame.doorOpen)
       doorA.rotation.y = -doorE * 1.9
       doorB.rotation.y = doorE * 1.9
-      if (flashRef.current) flashRef.current.style.opacity = frame.doorwayFlash.toFixed(3)
       frame.captions.forEach((o, i) => {
         const el = captionRefs.current[i]
         if (el) el.style.opacity = String(o)
@@ -548,7 +521,8 @@ export default function CinematicJourney() {
         kb.style.visibility = kbEff <= 0.02 ? 'hidden' : 'visible'
         kb.style.display = kbEff <= 0.02 ? 'none' : ''
         kb.style.pointerEvents = kbEff > 0.9 ? 'auto' : 'none'
-        kb.style.transform = `translateY(${frame.kbLift.toFixed(1)}px)`
+        const kbX = window.innerWidth > 720 ? 'translateX(-50%) ' : ''
+        kb.style.transform = `${kbX}translateY(${frame.kbLift.toFixed(1)}px)`
       }
       const menu = menuLayerRef.current
       if (menu) {
@@ -563,12 +537,6 @@ export default function CinematicJourney() {
         f.scale.set(s, s * 1.35, s)
       })
       dustMat.opacity = 0.38 + Math.sin(now * 0.0006) * 0.1
-      for (let i = 0; i < steamPos.length / 3; i += 1) {
-        steamPos[i * 3] = Math.sin(now * 0.001 + i * 2.1) * 0.08
-        steamPos[i * 3 + 1] = ((now * 0.00025 + i * 0.09) % 0.55)
-        steamPos[i * 3 + 2] = Math.cos(now * 0.0008 + i * 1.3) * 0.08
-      }
-      steamGeo.attributes.position.needsUpdate = true
 
       renderer.render(scene, camera)
     }
@@ -622,7 +590,6 @@ export default function CinematicJourney() {
       <div className="journey__sticky">
         <div className="journey__canvas" ref={mountRef} aria-hidden="true" />
 
-        <div className="journey__flash" ref={flashRef} aria-hidden="true" />
 
         <div className="journey__keyboard-layer" ref={keyboardLayerRef}>
           <HeroKeyboard3D />

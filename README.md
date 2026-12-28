@@ -73,11 +73,12 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
 - **Cinematic journey** (`src/components/CinematicJourney.jsx`) — a
   scroll-driven 3D walk-in at the top of the page (400vh sticky viewport,
   real Three.js scene): the camera dollies along a Catmull-Rom path from
-  the street, through the glowing doorway (flash-masked pass), between
-  dining-room tables to the hero dish, then settles as the dark Tonight's
-  Menu page rises over the table. The generated facade/interior artwork
+  the street, through the entrance doors — which swing open as the
+  camera goes straight through — between dining-room tables to the
+  hero table, then settles as the dark Tonight's Menu page rises over
+  the table. The generated facade/interior artwork
   (`public/images/gen-exterior.jpg`, `gen-interior.jpg`) textures the
-  walls; furniture, pendants and the plated dish are geometry. Damped
+  walls; furniture, pendants and doors are geometry. Damped
   easing reverses on scroll-up. At the table the 3D dish keyboard
   (`HeroKeyboard3D` — every keycap is a signature dish) settles onto
   the table beside Tonight's Menu; the Hero section after the journey

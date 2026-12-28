@@ -22,7 +22,6 @@ describe('journeyFrame (scroll progress → overlay timing)', () => {
     expect(f.menuOpacity).toBe(0)
     expect(f.doorOpen).toBe(0)
     expect(f.kbOpacity).toBe(0)
-    expect(f.doorwayFlash).toBe(0)
     expect(f.hint).toBe(1)
     expect(f.captions[0]).toBe(1)
   })
@@ -32,11 +31,6 @@ describe('journeyFrame (scroll progress → overlay timing)', () => {
     expect(journeyFrame(0.245).doorOpen).toBeGreaterThan(0.3)
     expect(journeyFrame(0.245).doorOpen).toBeLessThan(0.7)
     expect(journeyFrame(0.32).doorOpen).toBe(1)
-  })
-
-  it('flashes through the doorway at the crossing point', () => {
-    expect(journeyFrame(0.3).doorwayFlash).toBeGreaterThan(0.8)
-    expect(journeyFrame(0.45).doorwayFlash).toBe(0)
   })
 
   it('shows the dining-room caption inside, then the dish caption', () => {
