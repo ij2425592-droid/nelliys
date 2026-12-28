@@ -1,15 +1,9 @@
-import { Suspense, lazy } from 'react'
-
-// Three.js (~550 kB) loads as its own chunk AFTER first paint; the
-// Suspense fallback is the platter <img> shown until it arrives.
-const HeroKeyboard3D = lazy(() => import('./HeroKeyboard3D.jsx'))
-
 /**
- * Hero: split layout — copy on the left, a scroll-choreographed 3D
- * keyboard (real WebGL, HeroKeyboard3D — every keycap is a signature
- * dish) with floating glass chips on the right. Stats live in their
- * own band below (they used to overlap the buttons on small laptops
- * — review fix).
+ * Hero: centred headline block that appears after the cinematic
+ * walk-in. The 3D dish keyboard lives on the hero table at the end
+ * of the journey (CinematicJourney), so this section is the title /
+ * calls-to-action beat before Our Story. Stats live in their own
+ * band below (they used to overlap the buttons on small laptops).
  */
 export default function Hero() {
   return (
@@ -46,40 +40,6 @@ export default function Hero() {
           <a className="hero__scroll" href="#about">
             Scroll to the feast <span aria-hidden="true">↓</span>
           </a>
-        </div>
-
-        <div className="hero__scene">
-          <Suspense
-            fallback={
-              <div
-                className="keyboard3d"
-                role="img"
-                aria-label="A 3D keyboard where every keycap is a signature dish, from Doro Wat to Ethiopian coffee"
-              >
-                <img
-                  className="keyboard3d__fallback-img"
-                  src="/images/hero-platter.jpg"
-                  alt=""
-                  width="900"
-                  height="700"
-                />
-              </div>
-            }
-          >
-            <HeroKeyboard3D />
-          </Suspense>
-          <div className="hero__chip hero__chip--1" aria-hidden="true">
-            <b>72-hour</b>
-            <span>fermented injera</span>
-          </div>
-          <div className="hero__chip hero__chip--2" aria-hidden="true">
-            <b>Ground</b>
-            <span>this morning</span>
-          </div>
-          <div className="hero__chip hero__chip--3" aria-hidden="true">
-            <b>Nightly</b>
-            <span>coffee ceremony</span>
-          </div>
         </div>
       </div>
     </section>

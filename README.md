@@ -78,9 +78,13 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
   Menu page rises over the table. The generated facade/interior artwork
   (`public/images/gen-exterior.jpg`, `gen-interior.jpg`) textures the
   walls; furniture, pendants and the plated dish are geometry. Damped
-  easing reverses on scroll-up. The footer has "Replay the entrance"
+  easing reverses on scroll-up. At the table the 3D dish keyboard
+  (`HeroKeyboard3D` — every keycap is a signature dish) settles onto
+  the table beside Tonight's Menu; the Hero section after the journey
+  is a centred headline block. The footer has "Replay the entrance"
   (scrolls to top). Reduced-motion / no-WebGL visitors get a static
-  exterior + menu panel instead. Overlay timing lives in the pure
+  exterior + menu panel and dish-keyboard fallback instead. Overlay
+  timing lives in the pure
   exported `journeyFrame(p)` for testing.
 
 ## Pre-launch checklist (sample content to replace)
@@ -165,7 +169,7 @@ Section ids (used by every `#` link): `home`, `about`, `menu`, `experience`,
 
 - Percentage **preloader** (once per session, skipped for reduced motion)
 - Desktop **glow cursor** that grows over interactive elements
-- **3D parallax hero** with floating glass chips
+- **3D dish keyboard on the hero table** (`HeroKeyboard3D`): eight keycaps are the signature dishes (real photos + name/price composited per cap), inclined 60deg at 1.3x; hover/tap presses a key (1.2x pop + ember glow) and the caption pill names the dish. It sits on the table at the end of the cinematic journey, and its scroll choreography now keys off the journey section.
 - **Rotating WebGL platter** (`src/components/HeroPlate3D.jsx`): the hero food
   photo is textured onto a 3D brass-rimmed plate (Three.js, lazy-loaded chunk)
   that slowly spins, can be **dragged to spin** with inertia, reacts to mouse

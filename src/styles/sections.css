@@ -27,7 +27,9 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 54rem);
+  justify-content: center;
+  text-align: center;
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
   width: 100%;
@@ -70,7 +72,8 @@
   color: transparent;
 }
 .hero__sub {
-  max-width: 34rem;
+  max-width: 42rem;
+  margin-inline: auto;
   margin-top: 1.4rem;
   font-size: clamp(1rem, 1.3vw, 1.13rem);
   color: var(--c-muted);
@@ -79,6 +82,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  justify-content: center;
   margin-top: 2.3rem;
 }
 .hero__scroll {
@@ -1243,6 +1247,20 @@
   pointer-events: none;
   background: radial-gradient(60% 60% at 50% 55%, rgba(255, 214, 150, 0.95), rgba(255, 190, 110, 0.5) 55%, transparent 82%);
 }
+.journey__keyboard-layer {
+  position: absolute;
+  left: 2.5vw;
+  bottom: 7vh;
+  z-index: 3;
+  width: min(40vw, 560px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.journey__keyboard-layer .hero-keyboard,
+.journey__static-keyboard .hero-keyboard {
+  margin-inline: auto;
+}
 .journey__menu-layer {
   position: absolute;
   inset: 0;
@@ -1437,6 +1455,9 @@
   width: 100%;
   max-height: none;
 }
+.journey__static-keyboard {
+  margin-top: 2.5rem;
+}
 
 .footer__replay {
   min-height: 44px;
@@ -1468,6 +1489,12 @@
   }
   .journey__menu {
     max-height: calc(100dvh - 6.5rem);
+  }
+  .journey__keyboard-layer {
+    left: 4vw;
+    right: 4vw;
+    bottom: 3vh;
+    width: auto;
   }
 }
 

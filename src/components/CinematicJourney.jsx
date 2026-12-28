@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useReducedMotion } from '../hooks/useReducedMotion.js'
 import { DISHES } from '../content/menu.js'
+import HeroKeyboard3D from './HeroKeyboard3D.jsx'
 
 /**
  * Scroll-driven 3D cinematic walk-in (inspired by the L'Écrin demo):
@@ -26,17 +27,21 @@ const seg = (p, a, b) => clamp01((p - a) / (b - a))
 export function journeyFrame(p) {
   const cap = (a, b, c, d) => seg(p, a, b) * (1 - seg(p, c, d))
   const menuOpacity = seg(p, 0.86, 0.95)
+  const kbOpacity = seg(p, 0.82, 0.9)
   return {
     doorwayFlash: seg(p, 0.26, 0.295) * (1 - seg(p, 0.305, 0.345)),
+    doorOpen: seg(p, 0.19, 0.3),
     captions: [
       1 - seg(p, 0.03, 0.12),
       cap(0.4, 0.47, 0.54, 0.61),
       cap(0.64, 0.7, 0.74, 0.8),
-      cap(0.78, 0.84, 0.88, 0.93),
+      cap(0.76, 0.8, 0.84, 0.88),
     ],
     hint: 1 - seg(p, 0.01, 0.05),
     menuOpacity,
     menuLift: (1 - menuOpacity) * 36,
+    kbOpacity,
+    kbLift: (1 - kbOpacity) * 44,
   }
 }
 
@@ -179,14 +184,70 @@ function buildScene(mount) {
   )
   street.rotation.x = -Math.PI / 2
   add(new THREE.Mesh(new THREE.BoxGeometry(22, 0.18, 2.8), std(0x33373c)), 0, 0.09, -7.4)
+  // Facade with a real doorway opening cut at the painted entrance, so
+  // the camera dollies through an actual hole into the 3D hall. Shape UVs
+  // are in shape coordinates, so the texture transform maps them to 0..1.
+  const facadeShape = new THREE.Shape()
+  facadeShape.moveTo(-11.5, -5.625)
+  facadeShape.lineTo(11.5, -5.625)
+  facadeShape.lineTo(11.5, 5.625)
+  facadeShape.lineTo(-11.5, 5.625)
+  facadeShape.closePath()
+  const doorHole = new THREE.Path()
+  doorHole.moveTo(-1.32, -3.31)
+  doorHole.lineTo(1.72, -3.31)
+  doorHole.lineTo(1.72, -0.15)
+  doorHole.lineTo(-1.32, -0.15)
+  doorHole.closePath()
+  facadeShape.holes.push(doorHole)
+  extTex.repeat.set(1 / 23, 1 / 11.25)
+  extTex.offset.set(0.5, 0.5)
   const facade = add(
     new THREE.Mesh(
-      new THREE.PlaneGeometry(23, 11.25),
-      new THREE.MeshBasicMaterial({ map: extTex }),
+      new THREE.ShapeGeometry(facadeShape),
+      new THREE.MeshBasicMaterial({ map: extTex, side: THREE.DoubleSide }),
     ),
     0, 4.4, -6,
   )
   facade.rotation.y = Math.PI
+
+  // Entrance doors: hinged bronze-frame glass panels in the opening that
+  // swing inward as the camera approaches (scroll p 0.19-0.30).
+  const doorFrameMat = std(0x1f1a16, { roughness: 0.4, metalness: 0.5 })
+  const handleMat = std(0xc9a24d, { roughness: 0.3, metalness: 0.85 })
+  const doorGlassMat = new THREE.MeshBasicMaterial({
+    color: 0xffbe78, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false,
+  })
+  const DOOR_W = 3.04
+  const DOOR_H = 3.16
+  const DOOR_BOT = 1.09
+  const jambGeoV = new THREE.BoxGeometry(0.14, DOOR_H + 0.14, 0.22)
+  add(new THREE.Mesh(jambGeoV, doorFrameMat), -0.2 - DOOR_W / 2 - 0.02, DOOR_BOT + DOOR_H / 2, -6.06)
+  add(new THREE.Mesh(jambGeoV, doorFrameMat), -0.2 + DOOR_W / 2 + 0.02, DOOR_BOT + DOOR_H / 2, -6.06)
+  add(new THREE.Mesh(new THREE.BoxGeometry(DOOR_W + 0.32, 0.16, 0.22), doorFrameMat), -0.2, DOOR_BOT + DOOR_H + 0.05, -6.06)
+  add(new THREE.PointLight(0xffb46b, 14, 11, 2), -0.2, 3.4, -3.5)
+  function makeDoor(hingeX, dir) {
+    const g = new THREE.Group()
+    g.position.set(hingeX, DOOR_BOT, -6.12)
+    scene.add(g)
+    const W = 1.52
+    const railGeo = new THREE.BoxGeometry(W, 0.09, 0.06)
+    const stileGeo = new THREE.BoxGeometry(0.09, DOOR_H, 0.06)
+    add(new THREE.Mesh(stileGeo, doorFrameMat), dir * 0.045, DOOR_H / 2, 0, g)
+    add(new THREE.Mesh(stileGeo, doorFrameMat), dir * (W - 0.045), DOOR_H / 2, 0, g)
+    add(new THREE.Mesh(railGeo, doorFrameMat), dir * W / 2, 0.045, 0, g)
+    add(new THREE.Mesh(railGeo, doorFrameMat), dir * W / 2, DOOR_H - 0.045, 0, g)
+    add(new THREE.Mesh(new THREE.BoxGeometry(W - 0.18, 0.07, 0.06), doorFrameMat), dir * W / 2, DOOR_H * 0.66, 0, g)
+    const glass = add(
+      new THREE.Mesh(new THREE.PlaneGeometry(W - 0.18, DOOR_H - 0.18), doorGlassMat),
+      dir * W / 2, DOOR_H / 2, 0, g,
+    )
+    glass.rotation.y = Math.PI
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.85, 10), handleMat), dir * (W - 0.16), DOOR_H * 0.46, -0.09, g)
+    return g
+  }
+  const doorA = makeDoor(-0.2 - DOOR_W / 2, 1)
+  const doorB = makeDoor(-0.2 + DOOR_W / 2, -1)
 
   // Foreground street props for parallax
   const lampPoleGeo = new THREE.CylinderGeometry(0.05, 0.07, 4.2, 10)
@@ -389,8 +450,8 @@ function buildScene(mount) {
   // Camera path: street → doorway → hall → hero table.
   const posCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(2.2, 2.0, -17.5),
-    new THREE.Vector3(1.2, 1.75, -10.5),
-    new THREE.Vector3(0, 1.65, -4.6),
+    new THREE.Vector3(1.2, 1.85, -10.5),
+    new THREE.Vector3(-0.2, 1.8, -4.6),
     new THREE.Vector3(-2.2, 2.0, 1.5),
     new THREE.Vector3(1.8, 1.75, 6.0),
     new THREE.Vector3(1.2, 1.55, 8.8),
@@ -406,7 +467,7 @@ function buildScene(mount) {
     new THREE.Vector3(0.9, 0.92, 10.4),
   ])
 
-  return { renderer, scene, camera, flames, steamPos, steamGeo, dustMat, posCurve, lookCurve }
+  return { renderer, scene, camera, flames, steamPos, steamGeo, dustMat, posCurve, lookCurve, doorA, doorB }
 }
 
 export default function CinematicJourney() {
@@ -418,6 +479,7 @@ export default function CinematicJourney() {
   const hintRef = useRef(null)
   const captionRefs = useRef([])
   const menuLayerRef = useRef(null)
+  const keyboardLayerRef = useRef(null)
 
   useEffect(() => {
     if (reduced) return undefined
@@ -432,7 +494,7 @@ export default function CinematicJourney() {
       setFailed(true)
       return undefined
     }
-    const { renderer, scene, camera, flames, steamPos, steamGeo, dustMat, posCurve, lookCurve } = built
+    const { renderer, scene, camera, flames, steamPos, steamGeo, dustMat, posCurve, lookCurve, doorA, doorB } = built
 
     const onResize = () => {
       const w = mount.clientWidth || 1
@@ -467,12 +529,27 @@ export default function CinematicJourney() {
       camera.lookAt(tmpLook)
 
       const frame = journeyFrame(current)
+      const doorE = frame.doorOpen * frame.doorOpen * (3 - 2 * frame.doorOpen)
+      doorA.rotation.y = -doorE * 1.9
+      doorB.rotation.y = doorE * 1.9
       if (flashRef.current) flashRef.current.style.opacity = frame.doorwayFlash.toFixed(3)
       frame.captions.forEach((o, i) => {
         const el = captionRefs.current[i]
         if (el) el.style.opacity = String(o)
       })
       if (hintRef.current) hintRef.current.style.opacity = String(frame.hint)
+      const kb = keyboardLayerRef.current
+      if (kb) {
+        // On narrow screens the menu panel covers the table at the
+        // finale, so fade the keyboard out behind it instead of
+        // ghosting through the panel's blur.
+        const kbEff = frame.kbOpacity * (window.innerWidth <= 720 ? 1 - seg(current, 0.85, 0.91) : 1)
+        kb.style.opacity = String(kbEff)
+        kb.style.visibility = kbEff <= 0.02 ? 'hidden' : 'visible'
+        kb.style.display = kbEff <= 0.02 ? 'none' : ''
+        kb.style.pointerEvents = kbEff > 0.9 ? 'auto' : 'none'
+        kb.style.transform = `translateY(${frame.kbLift.toFixed(1)}px)`
+      }
       const menu = menuLayerRef.current
       if (menu) {
         menu.style.opacity = String(frame.menuOpacity)
@@ -528,6 +605,9 @@ export default function CinematicJourney() {
         </div>
         <div className="journey__static-panel">
           <JourneyMenuPanel />
+          <div className="journey__static-keyboard">
+            <HeroKeyboard3D />
+          </div>
         </div>
       </section>
     )
@@ -543,6 +623,10 @@ export default function CinematicJourney() {
         <div className="journey__canvas" ref={mountRef} aria-hidden="true" />
 
         <div className="journey__flash" ref={flashRef} aria-hidden="true" />
+
+        <div className="journey__keyboard-layer" ref={keyboardLayerRef}>
+          <HeroKeyboard3D />
+        </div>
 
         <div className="journey__captions" aria-hidden="true">
           {CAPTIONS.map((c, i) => (

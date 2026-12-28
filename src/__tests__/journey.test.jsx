@@ -20,9 +20,18 @@ describe('journeyFrame (scroll progress → overlay timing)', () => {
   it('starts on the street with the menu hidden', () => {
     const f = journeyFrame(0)
     expect(f.menuOpacity).toBe(0)
+    expect(f.doorOpen).toBe(0)
+    expect(f.kbOpacity).toBe(0)
     expect(f.doorwayFlash).toBe(0)
     expect(f.hint).toBe(1)
     expect(f.captions[0]).toBe(1)
+  })
+
+  it('swings the entrance doors open on approach', () => {
+    expect(journeyFrame(0.15).doorOpen).toBe(0)
+    expect(journeyFrame(0.245).doorOpen).toBeGreaterThan(0.3)
+    expect(journeyFrame(0.245).doorOpen).toBeLessThan(0.7)
+    expect(journeyFrame(0.32).doorOpen).toBe(1)
   })
 
   it('flashes through the doorway at the crossing point', () => {
@@ -36,9 +45,12 @@ describe('journeyFrame (scroll progress → overlay timing)', () => {
   })
 
   it('settles at the table, then rises the menu page', () => {
-    expect(journeyFrame(0.85).captions[3]).toBe(1)
+    expect(journeyFrame(0.8).captions[3]).toBe(1)
+    expect(journeyFrame(0.8).kbOpacity).toBe(0)
     const end = journeyFrame(1)
     expect(end.menuOpacity).toBe(1)
+    expect(end.doorOpen).toBe(1)
+    expect(end.kbOpacity).toBe(1)
     expect(end.menuLift).toBe(0)
     expect(end.hint).toBe(0)
   })
@@ -58,7 +70,7 @@ describe('CinematicJourney render', () => {
 
     expect(container.querySelector('.journey')).toBeTruthy()
     // Finale menu carries every dish with its price.
-    expect(screen.getByText('Doro Wat')).toBeInTheDocument()
+    expect(screen.getAllByText('Doro Wat').length).toBeGreaterThan(0)
     expect(screen.getAllByText(/ETB \d+/).length).toBeGreaterThanOrEqual(7)
     expect(
       screen.getByRole('button', { name: /explore the full menu/i }),
