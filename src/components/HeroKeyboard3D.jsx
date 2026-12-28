@@ -31,7 +31,7 @@ const KEYS = [
   },
 ]
 
-const KEY_ACCENTS = ['#b4662a', '#cd9f57', '#945529', '#8fa3b0', '#d69c4a', '#7e451f', '#cd9f57', '#b4662a']
+const KEY_ACCENTS = ['#b4662a', '#cd9f57', '#945529', '#b98a5a', '#d69c4a', '#7e451f', '#cd9f57', '#b4662a']
 
 const COLS = 4
 const ROWS = 2
@@ -64,7 +64,7 @@ function makeKeyTexture(key) {
   texture.anisotropy = 4
 
   const draw = (img) => {
-    ctx.fillStyle = '#1a242c'
+    ctx.fillStyle = '#241608'
     ctx.fillRect(0, 0, 512, 512)
     if (img) {
       const scale = Math.max(512 / img.width, 512 / img.height)
@@ -133,7 +133,7 @@ export default function HeroKeyboard3D() {
     camera.position.set(0, 2.4, 5.45)
     camera.lookAt(0, 0, 0)
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x232e33, 0.35))
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x2b1c10, 0.35))
     const keyLight = new THREE.DirectionalLight(0xfff2e0, 2.2)
     keyLight.position.set(-5, 8, 4)
     scene.add(keyLight)
@@ -148,7 +148,7 @@ export default function HeroKeyboard3D() {
     scene.add(stage)
 
     const baseMat = new THREE.MeshStandardMaterial({
-      color: '#2f3f47',
+      color: '#3a2614',
       roughness: 0.5,
       metalness: 0.08,
       envMapIntensity: 0.7,

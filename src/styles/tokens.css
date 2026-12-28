@@ -4,21 +4,21 @@
    ───────────────────────────────────────────── */
 
 :root {
-  /* Brand colours — Slate / Alabaster / Cognac palette (sampled from
-     the reference swatches): deep slate ground, warm alabaster text,
-     cognac + antique-gold accents. */
+  /* Brand colours — dining-room wood / Alabaster / Cognac: deep warm
+     room-brown ground (the restaurant's wood interior), warm
+     alabaster text, cognac + antique-gold accents. */
   --c-terracotta: #945529;
   --c-terracotta-deep: #743f1e;
   --c-mahogany: #5f3719;
   --c-saffron: #cd9f57;
-  /* Background system: slate sampled at #394a52, deepened ~38% for the
-     page ground so alabaster text stays ~9:1. Every dark surface
-     derives from these two tokens. */
-  --c-espresso: #232e33;
-  --c-espresso-2: #2f3f47;
+  /* Background system: deep room-wood browns (dining-room walls and
+     table wood). Every dark surface derives from these two tokens, so
+     the page ground stays one warm wood tone while scrolling. */
+  --c-espresso: #2b1c10;
+  --c-espresso-2: #3d2817;
   --c-cream: #ecd9c0;
 
-  /* Text tints — all ≥ 4.5:1 on slate ground */
+  /* Text tints — all ≥ 4.5:1 on the wood ground */
   --c-muted: rgba(236, 217, 192, 0.78);
   --c-subtle: rgba(236, 217, 192, 0.72);
 
