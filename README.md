@@ -70,12 +70,14 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
   allergies in their booking notes instead.
 - **FAQ accordion** — native `<details>` (keyboard/screen-reader friendly),
   answers limited to facts already stated on the site.
-- **Cinematic entry** (`src/components/CinematicEntry.jsx`) — a skippable
-  photo dolly on arrival: street frontage → doorway rush → dining room →
-  your table → tonight's menu waiting on it (Explore / Reserve / Enter).
-  Escape or "Skip intro" exits; the footer has "Replay the entrance";
-  reduced-motion visitors land directly on the menu frame. While it
-  plays, the page sheet is inert and scroll is locked (App handles both).
+- **Cinematic journey** (`src/components/CinematicJourney.jsx`) — a
+  scroll-driven walk-in at the top of the page (400vh sticky viewport):
+  street frontage → push through the doorway → dining room → dish → your
+  table → dark Tonight's Menu page, with damped camera easing that
+  reverses on scroll-up. The footer has "Replay the entrance" (scrolls
+  to top). Reduced-motion visitors get a static exterior + menu panel
+  instead of the pinned scroll sequence. Frame math lives in the pure
+  exported `journeyFrame(p)` for testing.
 
 ## Pre-launch checklist (sample content to replace)
 

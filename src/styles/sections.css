@@ -1200,160 +1200,83 @@
   }
 }
 
-/* ── Cinematic entry (street → door → table → menu) ── */
-@keyframes cine-push {
-  from {
-    transform: var(--from);
-  }
-  to {
-    transform: var(--to);
-  }
-}
-@keyframes cine-rush {
-  from {
-    transform: scale(1.05) translate(1.5%, -1%);
-    filter: blur(0);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.7) translate(7%, -4%);
-    filter: blur(14px);
-    opacity: 0;
-  }
-}
-@keyframes cine-caption {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
+/* ── Cinematic journey (scroll-driven walk-in) ── */
+@keyframes journey-bob {
+  0%,
+  100% {
     transform: translateY(0);
   }
-}
-@keyframes cine-panel {
-  from {
-    opacity: 0;
-    transform: translateX(36px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  50% {
+    transform: translateY(6px);
   }
 }
 
-.cine {
-  position: fixed;
-  inset: 0;
-  z-index: 180;
+.journey {
+  position: relative;
+  height: 400vh;
+}
+.journey__sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
   overflow: hidden;
   background: var(--c-espresso);
-  transition: opacity 0.6s ease, visibility 0s linear 0s;
 }
-.cine.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
-}
-.cine__stage {
+.journey__stage {
   position: absolute;
   inset: 0;
   opacity: 0;
-  visibility: hidden;
-  transition: opacity 1s ease, visibility 0s linear 1s;
+  will-change: transform, opacity, filter;
 }
-.cine__stage img {
+.journey__stage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: var(--from);
-  will-change: transform, filter;
 }
-.cine__stage::after {
+.journey__stage::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, rgba(18, 13, 10, 0.72), transparent 46%),
-    linear-gradient(to bottom, rgba(18, 13, 10, 0.45), transparent 30%);
+    linear-gradient(to top, rgba(18, 13, 10, 0.66), transparent 44%),
+    linear-gradient(to bottom, rgba(18, 13, 10, 0.4), transparent 28%);
   pointer-events: none;
 }
-.cine__stage.is-active {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 1s ease;
+.journey__stage--menu {
+  /* Semi-opaque so the darkened table photo ghosts through on the left. */
+  background:
+    radial-gradient(120% 90% at 72% 8%, rgba(148, 85, 41, 0.3), transparent 55%),
+    linear-gradient(90deg, rgba(35, 46, 51, 0.45), rgba(35, 46, 51, 0.82) 52%, rgba(24, 32, 37, 0.95));
 }
-.cine__stage.is-active img {
-  animation: cine-push 4.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-}
-.cine__stage[data-stage='3'].is-active img {
-  animation-duration: 7s;
-}
-.cine__stage.is-passed {
-  opacity: 1;
-  visibility: visible;
-  transition: none;
-}
-/* Rushing through the doorway: the street scene streaks past. */
-.cine__stage[data-stage='0'].is-passed img {
-  animation: cine-rush 0.9s ease-in forwards;
-}
-.cine__stage[data-stage='1'].is-passed,
-.cine__stage[data-stage='2'].is-passed {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+.journey__stage--menu::after {
+  display: none;
 }
 
-.cine__topbar {
+.journey__captions {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.15rem var(--page-x);
+  pointer-events: none;
 }
-.cine__brand {
-  font-family: var(--ff-display);
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--c-cream);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
-}
-.cine__brand i {
-  font-style: normal;
-  color: var(--c-saffron);
-}
-.cine__skip {
-  min-height: 44px;
-  padding: 0.55rem 1.2rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--c-cream);
-  background: rgba(35, 46, 51, 0.55);
-  border: 1px solid var(--border-gold);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-  cursor: pointer;
-}
-.cine__skip:hover {
-  border-color: var(--c-saffron);
-}
-
-.cine__caption {
+.journey__caption {
   position: absolute;
   left: var(--page-x);
-  bottom: 6.5rem;
-  z-index: 5;
+  bottom: 12vh;
   max-width: 640px;
-  animation: cine-caption 0.9s ease both;
 }
-.cine__eyebrow {
+.journey__caption--center {
+  top: auto;
+  right: 0;
+  bottom: 13vh;
+  left: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.journey__eyebrow {
   margin-bottom: 0.7rem;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1361,102 +1284,106 @@
   text-transform: uppercase;
   color: var(--c-saffron);
 }
-.cine__title {
+.journey__title {
   font-family: var(--ff-display);
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.05;
   color: var(--c-cream);
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.65);
 }
-.cine__progress {
-  position: absolute;
-  right: var(--page-x);
-  bottom: 2.2rem;
-  z-index: 5;
-  display: flex;
-  gap: 0.5rem;
-}
-.cine__progress span {
-  width: 44px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(236, 217, 192, 0.3);
-}
-.cine__progress span.is-done,
-.cine__progress span.is-current {
-  background: var(--c-saffron);
+.journey__title--hero {
+  font-size: clamp(3.4rem, 8vw, 6.2rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
-.cine__finale {
+.journey__hint {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(236, 217, 192, 0.85);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+.journey__hint-arrow {
+  font-size: 1.1rem;
+  animation: journey-bob 1.6s ease-in-out infinite;
+}
+
+.journey__menu-wrap {
   position: absolute;
   inset: 0;
-  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   padding: 5.5rem var(--page-x) 2rem;
 }
-.cine__menu {
+.journey__menu {
   width: min(440px, 100%);
   max-height: calc(100dvh - 8rem);
   overflow-y: auto;
   padding: 2rem 2.1rem;
-  background: rgba(35, 46, 51, 0.82);
+  background: rgba(35, 46, 51, 0.85);
   border: 1px solid var(--border-gold);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-glow);
   backdrop-filter: blur(14px);
-  animation: cine-panel 0.9s ease 0.35s both;
 }
-.cine__menu-title {
+.journey__menu-title {
   margin-bottom: 1.3rem;
   font-family: var(--ff-display);
   font-size: 2.5rem;
   font-weight: 600;
   color: var(--c-cream);
 }
-.cine__menu-title:focus {
-  /* Programmatic focus target for screen readers — no visual ring. */
-  outline: none;
-}
-.cine__dishes {
+.journey__dishes {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.7rem;
   list-style: none;
   margin-bottom: 1.3rem;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   color: var(--c-cream);
 }
-.cine__dishes li {
+.journey__dishes li {
   display: flex;
   align-items: baseline;
   gap: 0.7rem;
 }
-.cine__dots {
+.journey__dots {
   flex: 1;
   border-bottom: 1px dotted rgba(205, 159, 87, 0.55);
   transform: translateY(-4px);
 }
-.cine__price {
+.journey__price {
   font-weight: 600;
   color: var(--c-saffron);
   white-space: nowrap;
 }
-.cine__menu-note {
+.journey__menu-note {
   margin-bottom: 1.6rem;
   font-size: 0.92rem;
   color: var(--c-muted);
 }
-.cine__menu-actions {
+.journey__menu-actions {
   display: grid;
   gap: 0.8rem;
 }
-.cine__menu-actions .btn {
+.journey__menu-actions .btn {
   justify-content: center;
   width: 100%;
 }
-.cine__enter {
+.journey__enter {
   min-height: 44px;
   padding: 0.4rem;
   font: inherit;
@@ -1468,8 +1395,47 @@
   text-underline-offset: 4px;
   cursor: pointer;
 }
-.cine__enter:hover {
+.journey__enter:hover {
   color: var(--c-saffron);
+}
+
+/* Reduced-motion static variant */
+.journey--static {
+  height: auto;
+}
+.journey__static-hero {
+  position: relative;
+  min-height: 92dvh;
+  overflow: hidden;
+  background: var(--c-espresso);
+}
+.journey__static-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.journey__static-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(18, 13, 10, 0.66), transparent 44%),
+    linear-gradient(to bottom, rgba(18, 13, 10, 0.4), transparent 28%);
+  pointer-events: none;
+}
+.journey__static-panel {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: -4.5rem auto 0;
+  padding: 0 var(--page-x) 5rem;
+}
+.journey__static-panel .journey__menu {
+  width: 100%;
+  max-height: none;
 }
 
 .footer__replay {
@@ -1488,36 +1454,25 @@
 }
 
 @media (max-width: 720px) {
-  .cine__caption {
-    bottom: 5rem;
+  .journey__caption {
+    bottom: 15vh;
   }
-  .cine__progress {
-    right: auto;
-    left: var(--page-x);
-    bottom: 1.6rem;
+  .journey__caption--center {
+    top: auto;
+    bottom: 16vh;
   }
-  .cine__finale {
+  .journey__menu-wrap {
     align-items: flex-end;
     justify-content: center;
     padding: 5rem 1rem 1rem;
   }
-  .cine__menu {
+  .journey__menu {
     max-height: calc(100dvh - 6.5rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cine__stage,
-  .cine__stage.is-active,
-  .cine {
-    transition-duration: 0.01ms;
-  }
-  .cine__stage.is-active img,
-  .cine__stage[data-stage='0'].is-passed img {
-    animation: none;
-  }
-  .cine__caption,
-  .cine__menu {
+  .journey__hint-arrow {
     animation: none;
   }
 }
