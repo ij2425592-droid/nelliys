@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Preloader from './components/Preloader'
+import CinematicEntry from './components/CinematicEntry'
 import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
 import MenuButton from './components/MenuButton'
@@ -26,6 +27,7 @@ import Footer from './components/Footer'
  */
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [entryVisible, setEntryVisible] = useState(true)
   const sheetRef = useRef(null)
   const menuButtonRef = useRef(null)
   const prevScroll = useRef(0)
@@ -57,6 +59,27 @@ export default function App() {
     }, 80)
   }, [])
 
+  // Cinematic entry: while it plays the sheet stays inert (the entry
+  // locks scroll itself); finishing hides it and optionally scrolls
+  // to the guest's chosen destination (menu / reserve / stay put).
+  useEffect(() => {
+    if (sheetRef.current) sheetRef.current.inert = entryVisible || menuOpen
+  }, [entryVisible, menuOpen])
+
+  const handleEntryFinish = useCallback((target) => {
+    setEntryVisible(false)
+    if (target) {
+      window.setTimeout(() => {
+        document.querySelector(target)?.scrollIntoView?.({ behavior: 'smooth' })
+      }, 80)
+    }
+  }, [])
+
+  const replayEntry = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    setEntryVisible(true)
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -77,6 +100,8 @@ export default function App() {
       />
       <MenuButton ref={menuButtonRef} open={menuOpen} onToggle={() => setMenuOpen((o) => !o)} />
 
+      {entryVisible && <CinematicEntry onFinish={handleEntryFinish} />}
+
       <div ref={sheetRef} className={`page-sheet${menuOpen ? ' is-menu-open' : ''}`}>
         <Navbar />
 
@@ -93,7 +118,7 @@ export default function App() {
           <Reservation />
         </main>
 
-        <Footer />
+        <Footer onReplay={replayEntry} />
       </div>
     </>
   )

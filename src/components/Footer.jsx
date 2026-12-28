@@ -5,7 +5,7 @@ import { FOOTER_LINKS, SOCIALS, CONTACT } from '../content/site.js'
  * social buttons only render when real URLs are configured, and the
  * phone number is a tappable tel: link.
  */
-export default function Footer() {
+export default function Footer({ onReplay }) {
   const year = new Date().getFullYear()
 
   return (
@@ -51,6 +51,11 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <span>© {year} Nelliy&apos;s Ethiopian Restaurant · All rights reserved</span>
+        {onReplay && (
+          <button type="button" className="footer__replay" onClick={onReplay}>
+            Replay the entrance
+          </button>
+        )}
         <span>Made with ♥ in Addis Ababa</span>
       </div>
     </footer>

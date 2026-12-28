@@ -70,6 +70,12 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
   allergies in their booking notes instead.
 - **FAQ accordion** — native `<details>` (keyboard/screen-reader friendly),
   answers limited to facts already stated on the site.
+- **Cinematic entry** (`src/components/CinematicEntry.jsx`) — a skippable
+  photo dolly on arrival: street frontage → doorway rush → dining room →
+  your table → tonight's menu waiting on it (Explore / Reserve / Enter).
+  Escape or "Skip intro" exits; the footer has "Replay the entrance";
+  reduced-motion visitors land directly on the menu frame. While it
+  plays, the page sheet is inert and scroll is locked (App handles both).
 
 ## Pre-launch checklist (sample content to replace)
 
@@ -80,8 +86,9 @@ tap-to-call/directions, private-dining enquiries, menu search, FAQ):
       replace with a verified Google rating).
 - [ ] **Reviews** — `src/content/reviews.js` contains *sample* guest-book quotes.
       Replace with real quotes; never attribute invented quotes to Google/TripAdvisor.
-- [ ] **Dining-room photo** — `public/images/dining-room.jpg` is a generated
-      stand-in. Swap in a real photo of your restaurant when you have one.
+- [x] **Dining-room photo** — `public/images/dining-room.jpg` is now a real
+      interior photo (also used, with `restaurant-exterior.jpg` /
+      `restaurant-table.jpg`, by the cinematic entry sequence).
 - [ ] **Social links** — `src/content/site.js` → `SOCIALS` is empty on purpose
       (dead social buttons were a review finding). Add `{ label, href }` entries
       to show them.
